@@ -24,7 +24,7 @@
       <img class="app-icon" src="images/hd60-player-icon.png" alt="The HD60 Player app icon: a monitor showing a play symbol made of pink and white blocks, with the letters HD60 above it." width="128" height="128">
       <h1 class="page-title">HD60 Pro for macOS<span class="dot">.</span></h1>
       <p class="tagline">A capture card Elgato never made a Mac driver for</p>
-      <p class="label">macOS driver and app &middot; October 2026</p>
+      <p class="label">macOS driver and app &middot; Open source &middot; October 2026</p>
     </header>
 
     <div class="article-body">
@@ -45,7 +45,7 @@
       </p>
 
       <p class="project-links">
-        <a class="pill button" href="#get-a-copy">Ask for a copy</a>
+        <a class="pill button" href="https://github.com/MstrThePlague/HD60MacOS">HD60 Pro for macOS on GitHub</a>
       </p>
 
       <h2 id="why">Why</h2>
@@ -141,9 +141,11 @@
 
       <h2 id="get-a-copy">Get a copy</h2>
       <p>
-        The code is in a private repository for now. If you have an HD60 Pro and would like to try it, or just want to
-        talk about how it works, use <strong>Reach out</strong> in the menu and I'll send you a copy. The setup
-        guide and the full development notes come with it.
+        The code is open source, in the
+        <a href="https://github.com/MstrThePlague/HD60MacOS">repository on GitHub</a>, with the setup guide and the
+        full development notes. There's no ready-made download: you build it yourself with Xcode, and it needs
+        System Integrity Protection off, so read the security warning in the setup guide first. If you have an HD60
+        Pro and get stuck, or just want to talk about how it works, use <strong>Reach out</strong> in the menu.
       </p>
 
       <h2 id="credits">Credits and the small print</h2>
@@ -151,7 +153,7 @@
         The driver is built on the reverse-engineering work in
         <a href="https://github.com/Wolffyx/hd60pro-linux-driver">Wolffyx's HD60 Pro Linux driver</a>, and
         through it on Steven Toth's <em>hdcapm</em>, which describes the video receiver chip. Because of that, my
-        project is released under the GPL (version 2 or later), the same family of licence. I also checked behaviour
+        project is released under version 2 of the GPL only, the same licence as the code it builds on. I also checked behaviour
         against Elgato's Windows driver for interoperability. Nothing from Elgato is included in the project.
       </p>
       <p>

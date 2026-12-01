@@ -141,9 +141,10 @@
         news (&ldquo;6 Music News&rdquo;, &ldquo;Newsbeat&rdquo;) is in an editable station list, so adding one
         doesn't need a new version. Radio 1, 1Xtra and Asian Network share Newsbeat, which I checked against four
         hours of recordings of each, including its fifteen-minute lunchtime edition, now muted in full. Streams with
-        no news, like Radio 1 Dance or 6 Music Indie Forever, are left alone. Radio 2 and Radio 3 start cautiously,
-        muting only when they hear the news theme, until I've checked them: Radio 3's presenters talk at length
-        around the hour, and that fooled it five times in four hours.
+        no news, like Radio 1 Dance or 6 Music Indie Forever, are left alone. Radio 2, Radio 3 and Radio Cymru 2 start
+        cautiously, letting the news play while InterLude learns them: Radio 3's presenters talk at length around the
+        hour, which fooled it five times in four hours, and Radio Cymru 2's news is in Welsh. Once it has found a couple
+        of bulletins, the player lists them and offers to start muting.
       </p>
 
       <h2 id="seeing-it-run">Seeing it run</h2>
@@ -200,8 +201,8 @@
         begins, even if the presenter has talked straight into the news.
       </p>
       <p>
-        It isn't finished. You can't seek within a programme yet, and bulletins are cut on 6.4 second boundaries, so a
-        few seconds either side can go with them.
+        Stop a programme and Play carries on where you left off; tap the progress bar to jump to any point. It isn't
+        perfect: bulletins are cut on 6.4 second boundaries, so a few seconds either side can go with them.
       </p>
 
       <h2 id="phone-remote">Phone remote</h2>
@@ -258,13 +259,13 @@
       <h2 id="what-it-does">What it does</h2>
       <ul>
         <li>Runs as a macOS menu bar app, or as a web app on a Linux server with Docker.</li>
-        <li>Plays any of 64 BBC stations on the Mac, in a browser, or on Chromecast and Sonos speakers and groups, and you can switch speaker while it plays.</li>
-        <li>Plays a fixed time behind live: 60 seconds by default, adjustable per station.</li>
+        <li>Plays any of 64 BBC stations on the Mac, in a browser, or on Chromecast and Sonos speakers and groups, and you can switch speaker while it plays. A search field finds a local station in a few letters.</li>
+        <li>Plays a fixed time behind live: 60 seconds by default, and never less, so a wrong guess is taken back before you hear it.</li>
         <li>Mutes from the news theme to the newsreader's sign-off, so the presenter's handover and chat afterwards still play.</li>
         <li>Learns a station's news theme from the last few hours of broadcast the first time you play it, and its bulletin times as it goes.</li>
         <li>Mutes long bulletins at fixed times, such as Newsbeat at 12:45, and leaves streams with no news alone.</li>
         <li>Has &ldquo;Not news&rdquo; and &ldquo;News got through&rdquo; buttons to correct it, and a log of every decision.</li>
-        <li>Plays a programme from the last 30 days from its start with the bulletins cut out, on any of its speakers.</li>
+        <li>Plays a programme from the last 30 days with the bulletins cut out, on any of its speakers, picking up where you stopped.</li>
         <li>Can be controlled from a phone: scan a QR code and it opens in the phone's browser.</li>
         <li>Shows what's playing and a countdown to the end of a mute.</li>
         <li>Can play ocean waves, a woodland stream or birdsong during a mute instead of silence, fading in and out.</li>
@@ -303,8 +304,8 @@
         <li>If you use the phone remote and the Mac's firewall is on, macOS will ask once whether InterLude may accept
           incoming connections. Allow it for the remote to work.</li>
         <li>BBC streams and BBC Sounds episodes may not play outside the UK.</li>
-        <li>Detection is best tested on 6 Music and the Newsbeat stations. Radio 2 and Radio 3 start cautiously, and
-          other music stations should work but haven't been measured.</li>
+        <li>Detection is best tested on 6 Music and the Newsbeat stations. Radio 2, Radio 3 and Radio Cymru 2 start
+          cautiously, and other music stations should work but haven't been measured.</li>
       </ul>
 
       <h2 id="small-print">The small print</h2>
