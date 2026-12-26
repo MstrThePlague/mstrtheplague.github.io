@@ -434,11 +434,6 @@ img {
   color: var(--muted);
 }
 
-.pl-date {
-  flex: none;
-  white-space: nowrap;
-}
-
 .project-list a:hover .pl-name,
 .project-list a:focus-visible .pl-name {
   color: var(--accent);
@@ -459,10 +454,6 @@ img {
 @media (max-width: 600px) {
   .project-list a {
     align-items: flex-start;
-  }
-
-  .pl-date {
-    display: none;
   }
 }
 

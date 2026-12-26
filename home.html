@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home</title>
-  <meta name="description" content="A web app for the house: the heat pump, air conditioners, lights, battery, car and appliances in one place, with what the heating really costs after solar and the battery.">
+  <meta name="description" content="An app I made for our house. It shows and controls the heat pump, lights, battery, car and more, and works out what the heating costs.">
   <link rel="icon" type="image/png" href="images/home-icon.png">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
   <link rel="stylesheet" href="styles.css?v=202611192000">
@@ -24,8 +24,8 @@
       <p class="breadcrumb"><a href="projects.html">&larr; Projects</a></p>
       <img class="app-icon" src="images/home-icon.png" alt="The Home app icon: a white outline of a heat pump's outdoor unit, its fan and grille, on an orange-red gradient." width="128" height="128">
       <h1 class="page-title">Home<span class="dot">.</span></h1>
-      <p class="tagline">The whole house on one screen</p>
-      <p class="label">Web app and home server &middot; Private &middot; November 2026</p>
+      <p class="tagline">An app I made for our house</p>
+      <p class="label">Web app and home server &middot; Private</p>
     </header>
 
     <div class="article-body">
@@ -39,51 +39,48 @@
     <article class="prose">
 
       <p class="lead">
-        Home is a web app for our house. It started as a way to see what the heat pump was up to, and now
-        shows and controls the heat pump, the air conditioners, the lights, the home battery, the car and its
-        charger, the dishwasher and washing machine, and the cat flap, all in one place. It also works out what the
-        heating and hot water really cost once the solar panels and the battery are taken into account.
+        Home is an app I made for our house. I wanted to see what the heat pump was up to, and it grew from there. Now
+        it has the air conditioners, the lights, the battery, the car and its charger, the dishwasher, the washing
+        machine and the cat flap in it as well. It also works out what the heating and hot water cost us, which is
+        harder than it sounds with solar panels and a battery.
       </p>
       <p>
-        It runs on a small server at home and only the people in the house can reach it, over our private network.
-        On a phone it opens full screen from the Home Screen, like any other app.
+        It runs on a small server at home, and only the people who live here can get to it.
       </p>
 
       <h2 id="why">Why</h2>
       <p>
-        We have a Mitsubishi Ecodan heat pump, and its own app, MELCloud, tells you very little. It can turn the
-        heating up and down, but it doesn't tell you whether the heat pump is working well, how much heat you got
-        for your electricity, or what any of it cost.
+        We have a Mitsubishi Ecodan heat pump, and its own app, MELCloud, tells you very little. You can turn the
+        heating up and down, but you can't see whether the heat pump is working well, how much heat you got for your
+        electricity, or what it cost.
       </p>
       <p>
-        And the heat pump was only one of the apps. The battery has Tesla's, the immersion diverter has myenergi's,
-        the air conditioners have Bosch's, and the lights, the car charger, the car, the appliances and the cat flap
-        each have another. That's nine apps for one house, none of which knows about the others. The question I most
-        wanted answered, what did the heating cost today, needs at least three of them at once.
+        That was only one of the apps. The battery has Tesla's, the immersion diverter has myenergi's, the air
+        conditioners have Bosch's, and the lights, the charger, the car, the appliances and the cat flap each have
+        another. That's nine apps for one house, and none of them knows about the others. What I most wanted to know
+        was what the heating had cost that day, and I'd have needed at least three of them to work it out.
       </p>
-      <p class="pull">
-        So I built one app that talks to all of them, <em>and keeps what they tell it.</em>
+      <p>
+        So I made one that talks to all of them and keeps a record of what they say.
       </p>
 
-      <h2 id="iphone-to-web">From an iPhone app to a web app</h2>
+      <h2 id="iphone-to-web">It started as an iPhone app</h2>
       <p>
-        The first version, on 19 October 2026, was a native iPhone app that talked to MELCloud. It worked, but
-        it lived on one phone and could only show what MELCloud showed at that moment. The next day I put it away and
-        started again as a web app with a server behind it. The server checks every device around the clock and
-        keeps a history of its own, so anyone in the house can open it on any phone or computer and see the same
-        thing, with nothing to install.
+        The first version was an iPhone app that talked to MELCloud. It worked, but it was only on my phone, and it could
+        only show what MELCloud was showing at that moment. I put it away the next day and started again with a web
+        app and a server behind it. The server checks everything around the clock and keeps its own history, and
+        anyone in the house can open it on whatever they have to hand.
       </p>
       <p>
-        It was called Heat Pump until 21 October, when the air conditioners and lights arrived and it plainly wasn't
-        only about the heat pump any more.
+        It was called Heat Pump to begin with. Then the air conditioners and lights went in, and the name didn't make
+        sense any more.
       </p>
 
       <h2 id="now">Now</h2>
       <p>
-        The first tab, Now, is the house at a glance. The big card is the room temperature against its target.
-        Below it, a moving picture of the heat pump shows where the water is going: round the radiators, into the
-        hot water tank, or nowhere. It says in words what's happening too, such as how hard the compressor is
-        running and how much heat the radiators took out of the water.
+        The first tab is called Now. The room temperature is at the top, and below it there's a moving picture of the
+        heat pump that shows where the water is going: round the radiators, into the hot water tank, or nowhere. It says
+        what's happening in words too.
       </p>
 
       <div class="shots two">
@@ -139,8 +136,7 @@
               <div class="hd-tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg>Now</span><span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2.2" /><circle cx="15" cy="17" r="2.2" /></svg>Control</span><span><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 3 5-6" /></svg>History</span><span><svg viewBox="0 0 24 24"><path d="M6 20v-8M12 20V5M18 20v-11" /></svg>Reports</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>Settings</span></div>
             </div>
           </div>
-          <figcaption><strong>Now.</strong> The room against its target, and a picture of the heat pump, its
-            compressor, the water out and back, and the tank.</figcaption>
+          <figcaption><strong>Now.</strong> The room temperature, and what the heat pump is doing.</figcaption>
         </figure>
         <figure>
           <div class="hd-phone" data-demo="control" role="img"
@@ -172,60 +168,58 @@
               <div class="hd-tabs"><span><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg>Now</span><span class="on"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2.2" /><circle cx="15" cy="17" r="2.2" /></svg>Control</span><span><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 3 5-6" /></svg>History</span><span><svg viewBox="0 0 24 24"><path d="M6 20v-8M12 20V5M18 20v-11" /></svg>Reports</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>Settings</span></div>
             </div>
           </div>
-          <figcaption><strong>Control.</strong> Every device, grouped. Tapping a tile on Now opens its card
-            here.</figcaption>
+          <figcaption><strong>Control.</strong> Everything you can change, in one list.</figcaption>
         </figure>
       </div>
 
       <p>
-        Further down are tiles for everything else: the lights in each room, the air conditioners, where the
-        house's power is coming from, the battery, the car's charge, whether the dishwasher has finished, and whether
-        the cat is in or out. Anything that's under way rises to the top, and the quiet tiles gather into rows.
+        Further down there are tiles for everything else, like where the power is coming from, how charged the car is,
+        whether the dishwasher has finished, and whether the cat is in or out. If something's under way it moves to the
+        top.
       </p>
       <p>
-        There's a version for a terminal, too. On a Raspberry Pi 400, typing <code>now</code>
-        shows the same page in text, kept up to date as things change.
+        I made a text version as well, for a Raspberry Pi 400. Type <code>now</code> in the terminal and you get the same
+        page, which keeps itself up to date.
       </p>
 
-      <h2 id="true-cost">What it really costs</h2>
+      <h2 id="true-cost">What the heating costs</h2>
       <p>
-        This is the part I most wanted. MELCloud reports how much electricity the heat pump used each day, but
-        not when it used it, and when matters: power from the grid at night is cheap, in the day it isn't, and power
-        from the solar panels or the battery has its own cost.
+        This is the part I most wanted. MELCloud says how much electricity the heat pump used in a day, but not when it
+        used it, and that matters. Grid power is cheap at night and dearer in the day, and power from the solar panels or
+        the battery has a cost of its own.
       </p>
       <p>
-        So the app prices every quarter of an hour separately, using Tesla's five-minute record of where the
-        house's power came from:
+        Tesla keeps a record, every five minutes, of where the house's power came from. The app uses that to price each
+        quarter of an hour separately:
       </p>
       <ul>
-        <li><strong>From the grid</strong>, it costs the tariff's rate at that time of day.</li>
-        <li><strong>From the solar panels</strong>, it costs the export rate, because that's the payment we gave up
-          by using it rather than selling it.</li>
-        <li><strong>From the battery</strong>, it costs whatever filled the battery, as a running average, plus what's
+        <li><strong>Grid</strong> power costs whatever the tariff says at that time of day.</li>
+        <li><strong>Solar</strong> costs the export rate, because that's what we'd have been paid if we'd sold it
+          instead.</li>
+        <li><strong>Battery</strong> power costs whatever it cost to fill the battery, as a running average, plus what's
           lost on the way in and out.</li>
       </ul>
       <p>
-        The heat pump's day is then spread across those slots by when it was actually working, which the server
-        knows from its own readings every two minutes. Surplus solar that the diverter sends into the hot water tank
-        is counted separately. Where any of that is missing, the day is still priced, but marked as an estimate.
+        The server checks the heat pump every two minutes, so it knows when it was really working and can share the
+        day's electricity out to match. Spare solar that goes into the hot water tank is counted separately. If some of
+        that is missing it still gives a figure, but marks it as an estimate.
       </p>
 
       <h2 id="reports">History and reports</h2>
       <p>
-        History has the day's temperatures, the compressor, and the time spent heating and on hot water, by day,
-        week, month or year. Reports adds it up by month and by year, and puts each beside the same days a year
-        earlier.
+        History has the temperatures, the compressor, and the time spent on heating and hot water. Reports adds it all
+        up by month and year, and compares it with the same days a year earlier.
       </p>
 
       <figure class="shot-single narrow">
         <div class="hd-phone" data-demo="reports" role="img"
-          aria-label="An animated preview of the Reports tab, with made-up data, switching between this month and this year. For November 2026 so far: a COP of 3.07, 217 kWh of electricity used, 668 kWh of heat made, an estimated cost of £47.84, and hot water as 10 percent of the electricity.">
+          aria-label="An animated preview of the Reports tab, with made-up data, switching between this month and this year. For the month so far: a COP of 3.07, 217 kWh of electricity used, 668 kWh of heat made, an estimated cost of £47.84, and hot water as 10 percent of the electricity.">
           <div class="hd-screen" aria-hidden="true">
             <div class="hd-head"><span class="hd-title">Reports</span><span class="hd-help">?</span></div>
             <div class="hd-seg" data-period="month"><span>Month</span><span>Year</span></div>
-            <div class="hd-picker"><span class="hd-round">‹</span><span class="hd-month" data-f="label">November 2026</span><span class="hd-round dim">›</span></div>
+            <div class="hd-picker"><span class="hd-round">‹</span><span class="hd-month" data-f="label">This month</span><span class="hd-round dim">›</span></div>
             <div class="hd-cop-card">
-              <p class="hd-muted" data-f="span">1 November to 18 November so far</p>
+              <p class="hd-muted" data-f="span">18 days so far</p>
               <p class="hd-cop" data-f="cop">3.07</p>
               <p>COP so far this <span data-f="what">month</span>: every kWh of electricity made <strong><span data-f="cop2">3.07</span> kWh</strong> of heat.</p>
               <p class="hd-muted" data-f="earlier">3.07 over the same days a year earlier.</p>
@@ -239,48 +233,44 @@
             <div class="hd-tabs"><span><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg>Now</span><span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2.2" /><circle cx="15" cy="17" r="2.2" /></svg>Control</span><span><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 3 5-6" /></svg>History</span><span class="on"><svg viewBox="0 0 24 24"><path d="M6 20v-8M12 20V5M18 20v-11" /></svg>Reports</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>Settings</span></div>
           </div>
         </div>
-        <figcaption><strong>Reports.</strong> How much heat each kWh of electricity made, and what it cost, against
-          a year earlier.</figcaption>
+        <figcaption><strong>Reports.</strong> How much heat we got for the electricity, and what it cost.</figcaption>
       </figure>
 
       <p>
-        The headline is the COP: how many kWh of heat each kWh of electricity made. A cold month needs more heat
-        than a mild one, so comparing months directly isn't fair, and the reports allow for the weather with heating
-        degree days, a measure of how cold it was. A month only gets that comparison once it has had at least 50
-        degree days, so a few chilly days don't produce a misleading number. A report can be saved as a PDF, and any
-        of the history as a spreadsheet.
+        The big number is the COP, which is how many kWh of heat you get from each kWh of electricity. A cold month
+        needs more heat than a mild one, so it isn't fair to put two side by side as they are. The reports allow for
+        that with heating degree days, a measure of how cold it's been, and wait until a month has had at least 50 of
+        them so a few chilly days don't throw it off. You can save a report as a PDF, or the history as a spreadsheet.
       </p>
 
       <h2 id="control">Changing things, carefully</h2>
       <p>
-        The app can change things as well as show them: the heating target and mode, hot water boosts and holiday
-        mode, the air conditioners, the lights and lighting scenes, and the battery's settings.
+        It can change things as well as show them: the heating, the hot water, holiday mode, the air conditioners, the
+        lights and the battery.
       </p>
       <p>
-        Each kind of control arrived switched off. The app watched the air conditioners and the lights, read-only,
-        for a while before it was allowed to change them, and only then did I turn their controls on. Every change is
-        written down in a change log with who made it, and changes made in the devices' own apps are logged too, so a
-        thermostat turned up from MELCloud doesn't go unnoticed.
+        I was careful about that. For a while the app could only watch the air conditioners and the lights, and I
+        turned their controls on once I was happy with it. Every change goes in a log with who made it. Changes made in
+        the other apps are logged too, so if someone turns the thermostat up in MELCloud, it shows.
       </p>
       <p>
-        It notifies the house about things that need someone: a fault code on the heat pump, a device that has stopped
-        answering, a service that has signed the app out, or a storm warning that has the battery charging from the
-        grid. There's a Help section written for everyone in the house, not just me, that explains the heat pump's
-        fault codes and what to try.
+        It sends a notification when something needs one of us, like a fault on the heat pump, a device that has stopped
+        answering, or a storm warning that has the battery charging from the grid. There's a Help section too, for
+        everyone in the house and not just me, with the heat pump's fault codes and what to try.
       </p>
 
-      <h2 id="looks">Looks, themes and moments</h2>
+      <h2 id="looks">The silly bits</h2>
       <p>
-        Since it's our own app, it can have some fun. In Settings, you can pick a look: the standard one, or
-        Teletext, Neon Terminal, Control Room, Blueprint or Broadsheet. Each is a complete restyle, with its own header
-        and footer, not just a change of colours.
+        It's our own app, so I could do what I liked with it. As well as the standard look there's Teletext, Neon
+        Terminal, Control Room, Blueprint and Broadsheet. Each one has its own header and footer as well as its own
+        colours.
       </p>
 
       <figure class="shot-single narrow">
         <div class="hd-phone" data-demo="teletext" role="img"
           aria-label="An animated preview of the Now tab in the Teletext look, with made-up data: blocky yellow, cyan and red type on black, a page number P100 and a ticking clock in the header, the same moving heat pump diagram in Teletext colours, and coloured links for each tab along the bottom.">
           <div class="hd-screen hd-tt" aria-hidden="true">
-            <div class="hd-tt-top"><span>P100</span><span class="y">HOME</span><span data-f="clock">Thu 19 Nov 18:29:51</span><span class="hd-tt-q">?</span></div>
+            <div class="hd-tt-top"><span>P100</span><span class="y">HOME</span><span data-f="clock">Thu 18:29:51</span><span class="hd-tt-q">?</span></div>
             <span class="hd-tt-greet" data-greeting>Good evening</span>
             <span class="hd-tt-pill"><i class="hd-dot"></i>Updated just now</span>
             <div class="hd-tt-hero">
@@ -325,45 +315,37 @@
             <div class="hd-tt-tabs"><span class="now">Now</span><span style="color:#0f0">Control</span><span style="color:#ff0">History</span><span style="color:#0ff">Reports</span><span style="color:#f0f">Settings</span></div>
           </div>
         </div>
-        <figcaption><strong>Teletext.</strong> Eight colours on black, a page number, and a coloured link for each
+        <figcaption><strong>Teletext.</strong> Eight colours on black, with a page number and a coloured link for each
           tab.</figcaption>
       </figure>
 
       <p>
-        On certain dates a theme takes over for the day: Halloween, Christmas, New Year's Eve with fireworks,
-        midsummer and midwinter, and the Perseid and Leonid meteor showers. There's a birthday theme that only the
-        person whose birthday it is gets to see.
-      </p>
-      <p>
-        Moments are smaller: a tile that celebrates something in the house's own data, like the solar panels' total
-        on Midsummer's Day.
+        It also dresses up for certain days: Halloween, Christmas, New Year's Eve with fireworks, midsummer and
+        midwinter, and the Perseid and Leonid meteor showers. There's a birthday one that only the person whose
+        birthday it is gets to see. And now and then a tile marks something from the house itself, like how much the
+        solar panels made on Midsummer's Day.
       </p>
 
       <h2 id="how-its-built">How it's built</h2>
       <ul>
-        <li>The server is Python with FastAPI, storing everything in SQLite. Each device is described once, in one
-          list: how to reach it, its pretend stand-in for the demo, and its part of the app.</li>
-        <li>The web app is Svelte 5 and TypeScript, built with Vite, and installs to the Home Screen as a web app
-          with notifications.</li>
-        <li>It runs in a single Docker container on the home server, and is published to the house's devices with
-          Tailscale. Tailscale says who each request is from, so there's no separate sign-in, and nothing outside
-          the house can reach it.</li>
-        <li>The passwords and tokens for each service are encrypted, with the key kept apart from the data and from
-          the nightly backups, which are kept for 14 days.</li>
-        <li>It never asks a device for news more than once a minute, and backs off when a service says it's busy.
-          That limit survives a restart.</li>
-        <li>A demo mode runs the whole app against pretend devices and a year of made-up history, so I can try changes
-          without touching the real heat pump. The previews on this page show its made-up data.</li>
-        <li>There are over 400 tests, and the deploy script runs them first and refuses to deploy anything that isn't
-          committed.</li>
+        <li>The server is Python with FastAPI, and everything is stored in SQLite.</li>
+        <li>The web app is Svelte 5 and TypeScript, built with Vite. On a phone you add it to the Home Screen and it
+          opens like any other app.</li>
+        <li>It's one Docker container on the home server, and we reach it over Tailscale. Tailscale knows who's asking,
+          so there's no separate sign-in.</li>
+        <li>The passwords and tokens for all those services are encrypted, and the key is kept away from the data and
+          the nightly backups.</li>
+        <li>It never asks a device for news more than once a minute, and backs off if a service says it's busy.</li>
+        <li>There's a demo mode with pretend devices and a year of made-up history, so I can try things without touching
+          the real heat pump. The previews on this page use its made-up numbers.</li>
+        <li>There are over 400 tests, and it won't deploy unless they pass.</li>
       </ul>
 
       <h2 id="small-print">The small print</h2>
       <p>
-        Home is private. It's built for one house's devices and runs only on our own network, so there's no download
-        and no public code. It's unofficial and has no connection with any of the companies whose devices it talks to.
-        Several of the services it relies on don't publish their interfaces, so any of them could change and break a
-        part of it without warning, and I'll fix it when they do.
+        There's no download and no public code, because it's built around the things in our house. It has no connection
+        with any of the companies that make them. Several of the services don't publish how their apps talk to them, so
+        any of them could change and break part of it without warning. When that happens, I'll fix it.
       </p>
 
     </article>
@@ -392,7 +374,7 @@
 
   <script src="js/nav.js?v=202611192000"></script>
   <script src="js/contents.js?v=202611101800"></script>
-  <script src="js/home-demo.js?v=202611191900"></script>
+  <script src="js/home-demo.js?v=202612260900"></script>
 
   <!-- Default Statcounter code for Personal Site http://benbull.org -->
   <script type="text/javascript">

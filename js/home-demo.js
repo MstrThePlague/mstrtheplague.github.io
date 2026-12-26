@@ -116,11 +116,11 @@
   function reports(phone) {
     var PERIODS = {
       month: {
-        label: 'November 2026', span: '1 November to 18 November so far', what: 'month',
+        label: 'This month', span: '18 days so far', what: 'month',
         cop: 3.07, used: 217, heat: 668, cost: 47.84, water: 10,
       },
       year: {
-        label: '2026', span: '1 January to 18 November so far', what: 'year',
+        label: 'This year', span: 'The year so far', what: 'year',
         cop: 3.32, used: 2140, heat: 7105, cost: 512.4, water: 18,
       },
     };
@@ -175,13 +175,13 @@
     });
   }
 
-  // Teletext's clock, as the app shows it.
+  // Teletext's clock: the day and time, without the date.
   function clock(phone) {
     var el = field(phone, 'clock');
     if (!el) return;
     function draw() {
       var d = new Date();
-      var day = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+      var day = d.toLocaleDateString('en-GB', { weekday: 'short' });
       var time = d.toLocaleTimeString('en-GB', { hour12: false });
       el.textContent = day + ' ' + time;
     }
