@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InterLude</title>
+  <title>InterLude · benbull.org</title>
   <meta name="description" content="An app I made that plays BBC radio about a minute behind live and mutes the news. It runs on a Mac or a Linux server.">
   <link rel="icon" type="image/png" href="images/interlude-icon.png">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=202611192000">
+  <link rel="stylesheet" href="styles.css?v=202612271200">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,12 +29,6 @@
 
     <div class="article-body">
 
-    <!-- Filled in from the article's h2s by js/contents.js -->
-    <nav class="toc" aria-labelledby="toc-title" hidden>
-      <h2 id="toc-title" class="label">On this page</h2>
-      <ul></ul>
-    </nav>
-
     <article class="prose">
 
       <p class="lead">
@@ -42,43 +36,43 @@
         sound. I made it for listening to 6 Music at home. It runs on my Mac or on a Linux server, and plays there, in
         a browser, or on Chromecast and Sonos speakers.
       </p>
-      <p>
-        It began as a few lines of Python that muted my speakers at the times the news was due. That wasn't enough,
-        because the news isn't always on time. A bulletin runs late, or the presenter talks into it, and a timer can't
-        tell. I thought about it for a long while before I started on a proper version.
-      </p>
 
       <p class="project-links">
         <a class="pill button" href="https://github.com/MstrThePlague/InterLude">InterLude on GitHub</a>
       </p>
 
-      <h2 id="why">Why</h2>
       <p>
-        I like 6 Music. What I don't need is a news bulletin every half hour, all day, every day. I'm not asking for
-        the news to be abolished, I'd just like it not to interrupt the music.
+        I like 6 Music. What I don't need is a news bulletin every half hour, all day, every day. I'm not asking
+        for the news to be abolished, I'd just like it not to interrupt the music.
       </p>
 
-      <h2 id="asked">I did ask nicely</h2>
       <p>
-        I sent the BBC a Freedom of Information request with two questions. When are the news bulletins on 6 Music in a
-        typical week? And is there anything in the broadcast, on DAB or online, that tells a radio a bulletin is coming
-        or has started? If there were, a radio could simply act on it.
+        It began as a few lines of Python that muted my speakers at the times the news was due. That wasn't
+        enough, because the news isn't always on time. A bulletin runs late, or the presenter talks into it, and
+        a timer can't tell. I thought about it for a long while before I started on a proper version.
       </p>
+
+      <p>
+        I did ask nicely. I sent the BBC a Freedom of Information request with two questions. When are the news
+        bulletins on 6 Music in a typical week? And is there anything in the broadcast, on DAB or online, that
+        tells a radio a bulletin is coming or has started? If there were, a radio could simply act on it.
+      </p>
+
       <p>
         The reply didn't answer either one. The BBC said anything it held would be held for journalism, art or
-        literature, which the Act doesn't cover, so it hadn't looked. It did point me to Ofcom's operating licence,
-        which asks for at least 306 hours of news a year on 6 Music, with bulletins &ldquo;regularly at frequent
-        intervals throughout the day&rdquo;. Which I knew, and is rather the problem.
-      </p>
-      <p class="pull">
-        So I took it as a personal challenge. If the BBC won't tell me when the news is on, <em>I'll listen for it.</em>
+        literature, which the Act doesn't cover, so it hadn't looked. It did point me to Ofcom's operating
+        licence, which asks for at least 306 hours of news a year on 6 Music, with bulletins &ldquo;regularly at
+        frequent intervals throughout the day&rdquo;. Which I knew, and is rather the problem.
       </p>
 
-      <h2 id="how">How it works</h2>
       <p>
-        It relies on the delay. InterLude gets the stream about a minute before I hear it, and listens to it as it
-        comes in. If it hears a bulletin start, it has time to swap that part for silence before it gets to me, and it
-        swaps the sound back when the music returns. The delay never changes, so nothing skips.
+        So I took it as a personal challenge. If the BBC won't tell me when the news is on, I'll listen for it.
+      </p>
+
+      <p>
+        It all relies on the delay. InterLude gets the stream about a minute before I hear it, and listens to it
+        as it comes in. If it hears a bulletin start, it has time to swap that part for silence before it gets
+        to me, and it swaps the sound back when the music returns. The delay never changes, so nothing skips.
       </p>
 
       <figure class="diagram">
@@ -107,40 +101,42 @@
       </figure>
 
       <p>
-        Working out what's news is the hard part. No single thing gives it away, so it goes on a few clues together:
-      </p>
-      <ul>
-        <li><strong>Speech or music.</strong> Apple has a sound classifier built in to the Mac, which scores the audio
-          for each.</li>
-        <li><strong>The time.</strong> Bulletins are usually on the hour and half hour, so a long stretch of talking just
-          after either is a good hint. After a dozen or so bulletins it goes by when that station's news really starts.
-          Longer ones at fixed times, like Newsbeat's fifteen minutes at 12:45, can be listed for each station.</li>
-        <li><strong>The jingle.</strong> It learns the station's news theme from the last few hours of broadcast, then
-          listens out for it.</li>
-        <li><strong>The words.</strong> Around each bulletin time it turns the speech into text, on the device.
-          &ldquo;BBC News at five thirty&rdquo; starts a mute straight away, and so does &ldquo;here's the news
-          with&hellip;&rdquo; if the talking carries on. &ldquo;After the news&rdquo; doesn't. The newsreader's
-          sign-off, &ldquo;your next update's at six thirty&rdquo;, ends it.</li>
-      </ul>
-      <p>
-        These are plain rules, and it logs every decision, so when it gets one wrong I can see why. There's also a
-        &ldquo;Not news&rdquo; button for when it does.
-      </p>
-      <p>
-        I made it for 6 Music, but it works on the BBC's other music stations too. Radio 1, 1Xtra and Asian Network all
-        share Newsbeat, and I checked it against four hours of recordings of each. Streams with no news, like Radio 1
-        Dance, are left alone.
-      </p>
-      <p>
-        Radio 2, Radio 3 and Radio Cymru 2 are harder. Radio 3's presenters talk at length around the hour, which fooled
-        it five times in four hours, and the news on Radio Cymru 2 is in Welsh. On those three it lets the news play at
-        first, and offers to start muting once it has found a couple of bulletins.
+        Working out what's news is the hard part. No single thing gives it away, so it goes on a few clues
+        together. One is whether it's hearing speech or music, and Apple has a sound classifier built in to the
+        Mac which scores the audio for each. Another is the time. Bulletins are usually on the hour and half
+        hour, so a long stretch of talking just after either is a good hint. After a dozen or so bulletins it
+        goes by when that station's news really starts. Longer ones at fixed times, like Newsbeat's fifteen
+        minutes at 12:45, can be listed for each station.
       </p>
 
-      <h2 id="seeing-it-run">What it looks like</h2>
       <p>
-        On the Mac it sits in the menu bar and opens a small panel. This is it playing, and then partway through a
-        bulletin.
+        Then there's the jingle. It learns the station's news theme from the last few hours of broadcast, and
+        listens out for it. It also listens to the words, and around each bulletin time it turns the speech into
+        text, on the device. &ldquo;BBC News at five thirty&rdquo; starts a mute straight away, and so does
+        &ldquo;here's the news with&hellip;&rdquo; if the talking carries on. &ldquo;After the news&rdquo;
+        doesn't. The newsreader's sign-off, &ldquo;your next update's at six thirty&rdquo;, ends it.
+      </p>
+
+      <p>
+        These are plain rules, and it logs every decision, so when it gets one wrong I can see why. There's also
+        a &ldquo;Not news&rdquo; button for when it does.
+      </p>
+
+      <p>
+        I made it for 6 Music, but it works on the BBC's other music stations too. Radio 1, 1Xtra and Asian
+        Network all share Newsbeat, and I checked it against four hours of recordings of each. Streams with no
+        news, like Radio 1 Dance, are left alone.
+      </p>
+
+      <p>
+        Radio 2, Radio 3 and Radio Cymru 2 are harder. Radio 3's presenters talk at length around the hour,
+        which fooled it five times in four hours, and the news on Radio Cymru 2 is in Welsh. On those three it
+        lets the news play at first, and offers to start muting once it has found a couple of bulletins.
+      </p>
+
+      <p>
+        On the Mac it sits in the menu bar and opens a small panel. This is it playing, and then partway through
+        a bulletin.
       </p>
 
       <div class="shots two">
@@ -160,15 +156,14 @@
       </div>
 
       <p>
-        If you don't like silence, it can play waves, a stream or birdsong until the music's back. In Settings you can
-        change the delay, which is never less than 60 seconds, and the longest a mute can last. There's also a mode
-        that notes the bulletins without muting anything.
+        If you don't like silence, it can play waves, a stream or birdsong until the music's back. In Settings
+        you can change the delay, which is never less than 60 seconds, and the longest a mute can last. There's
+        also a mode that notes the bulletins without muting anything.
       </p>
 
-      <h2 id="earlier">Older programmes</h2>
       <p>
-        The first version only did live radio. Now it can also play a programme from the last 30 days, with the news
-        cut out altogether, so there's no gap where it was.
+        To begin with it only did live radio. Now it can also play a programme from the last 30 days, with the
+        news cut out altogether, so there's no gap where it was.
       </p>
 
       <figure class="shot-single narrow">
@@ -180,21 +175,18 @@
       </figure>
 
       <p>
-        The last eleven hours or so come from the BBC's live stream, and anything older from BBC Sounds. As the whole
-        programme is already there, InterLude can work about ten minutes ahead of me. That gives it time to go through
-        the words around each bulletin and start the cut where the newsreader begins, even if the presenter has talked
-        right up to it.
-      </p>
-      <p>
-        The cuts aren't exact. The audio comes in pieces 6.4 seconds long and it can only drop whole ones, so a few
-        seconds either side can go too.
+        The last eleven hours or so come from the BBC's live stream, and anything older from BBC Sounds. As the
+        whole programme is already there, InterLude can work about ten minutes ahead of me. That gives it time
+        to go through the words around each bulletin and start the cut where the newsreader begins, even if the
+        presenter has talked right up to it. The cuts aren't exact. The audio comes in pieces 6.4 seconds long
+        and it can only drop whole ones, so a few seconds either side can go too.
       </p>
 
-      <h2 id="phone-remote">On a phone</h2>
       <p>
-        There's a remote that opens in a phone's browser. You scan a QR code on the Mac to get to it. It does what the panel does, older programmes included, and you can add it to the home
-        screen.
+        There's also a remote that opens in a phone's browser. You scan a QR code on the Mac to get to it. It
+        does what the panel does, older programmes included, and you can add it to the home screen.
       </p>
+
       <figure class="shot-single narrow">
         <a href="images/interlude-web-phone.webp"><img src="images/interlude-web-phone.webp"
             alt="InterLude on a phone, playing Radio 6 Music about 65 seconds behind live on all speakers, with play, volume, station and speaker in a dock at the bottom."
@@ -203,15 +195,14 @@
       </figure>
 
       <p>
-        The phone has to be on the same Wi-Fi, or the same tailnet if the Mac runs Tailscale, and the Mac has to be
-        awake with InterLude open. The address has a long random code in it so nobody else on the network can guess
-        it, and you can reset it.
+        The phone has to be on the same Wi-Fi, or the same tailnet if the Mac runs Tailscale, and the Mac has to
+        be awake with InterLude open. The address has a long random code in it so nobody else on the network can
+        guess it, and you can reset it.
       </p>
 
-      <h2 id="one-interface">Without a Mac</h2>
       <p>
-        Later I rebuilt the panel as a web app, so the Mac, the phone and the browser all use the same one. In a wide
-        window there's room for the day's programmes beside the player.
+        Later I rebuilt the panel as a web app, so the Mac, the phone and the browser all use the same one. In a
+        wide window there's room for the day's programmes beside the player.
       </p>
 
       <figure class="shot-single wide">
@@ -223,52 +214,52 @@
       </figure>
 
       <p>
-        That meant it could run on a Linux server, in Docker, with no Mac involved. Apple's classifier and speech
-        recognition aren't available there, so it uses two open models, YAMNet and whisper.cpp, on the server's own
-        CPU. I mapped YAMNet's scores on to Apple's so the same rules work for both. No audio is sent to a speech
-        service.
-      </p>
-      <p>
-        Sonos speakers took some extra work, because they can't play the stream a Chromecast does. They get one long
-        continuous stream instead, with the news already taken out. The speaker's own buttons and the Sonos app still
-        work: change the volume there and InterLude's slider follows.
+        That meant it could run on a Linux server, in Docker, with no Mac involved. Apple's classifier and
+        speech recognition aren't available there, so it uses two open models, YAMNet and whisper.cpp, on the
+        server's own CPU. I mapped YAMNet's scores on to Apple's so the same rules work for both. No audio is
+        sent to a speech service.
       </p>
 
-      <h2 id="how-well">How well does it work?</h2>
       <p>
-        Well enough that I've stopped hearing the news, but I haven't measured it properly. It has made mistakes. It
-        muted a presenter talking over a song, and it has muted the chat after a bulletin, because to the classifier a
-        presenter and a newsreader sound much the same. Each of those turned into a fix.
-      </p>
-      <p>
-        The nearest I have to numbers is from replaying four hours each of Radio 1, 1Xtra, Asian Network and Radio 3.
-        It found Radio 1's half-hour bulletins within three seconds of the start, and the sign-offs within a second of
-        the end. Newsbeat was muted in full on Radio 1 and Asian Network, but on 1Xtra the first 19 seconds of the
-        12:45 one got through. I still want to test it against a full week of listening.
+        Sonos speakers took some extra work, because they can't play the stream a Chromecast does. They get one
+        long continuous stream instead, with the news already taken out. The speaker's own buttons and the Sonos
+        app still work: change the volume there and InterLude's slider follows.
       </p>
 
-      <h2 id="try-it">If you want to run it</h2>
       <p>
-        It's free and open source, under the MIT licence. The Mac app, the server, the instructions and a longer
-        write-up are all in the <a href="https://github.com/MstrThePlague/InterLude">repository on GitHub</a>. It's
-        still early, so expect rough edges.
+        It all works well enough that I've stopped hearing the news, but I haven't measured it properly. It has
+        made mistakes. It muted a presenter talking over a song, and it has muted the chat after a bulletin,
+        because to the classifier a presenter and a newsreader sound much the same. Each of those turned into a
+        fix.
       </p>
-      <ul>
-        <li>The Mac app needs Apple silicon and macOS 26 or later. Apple hasn't notarised it, so you have to approve it
-          in System Settings the first time. The README explains how, or you can build it yourself.</li>
-        <li>The server needs an x86-64 Linux machine with Docker and about 1 GB of free memory.</li>
-        <li>For the phone remote, if the Mac's firewall is on, it'll ask whether InterLude can accept incoming
-          connections. Say yes or the remote won't work.</li>
-        <li>BBC streams and BBC Sounds may not play outside the UK.</li>
-        <li>I've tested it most on 6 Music and the Newsbeat stations. Other music stations should work, but I haven't
-          measured them.</li>
-      </ul>
 
-      <h2 id="small-print">The small print</h2>
       <p>
-        InterLude is nothing to do with the BBC. It uses stream addresses that aren't documented, so the BBC could
-        change something and break it at any time. It has no telemetry, and only talks to the BBC's servers and my
-        speakers. It's written in Swift, on the Mac and the server.
+        The nearest I have to numbers is from replaying four hours each of Radio 1, 1Xtra, Asian Network and
+        Radio 3. It found Radio 1's half-hour bulletins within three seconds of the start, and the sign-offs
+        within a second of the end. Newsbeat was muted in full on Radio 1 and Asian Network, but on 1Xtra the
+        first 19 seconds of the 12:45 one got through. I still want to test it against a full week of listening.
+      </p>
+
+      <p>
+        If you want to run it yourself, it's free and open source, under the MIT licence. The Mac app, the
+        server, the instructions and a longer write-up are all in the <a
+        href="https://github.com/MstrThePlague/InterLude">repository on GitHub</a>. It's still early, so expect
+        rough edges. I've tested it most on 6 Music and the Newsbeat stations. Other music stations should work,
+        but I haven't measured them.
+      </p>
+
+      <p>
+        The Mac app needs Apple silicon and macOS 26 or later. Apple hasn't notarised it, so you have to approve
+        it in System Settings the first time. The README explains how, or you can build it yourself. If the
+        Mac's firewall is on, it'll ask whether InterLude can accept incoming connections. Say yes, or the phone
+        remote won't work. The server needs an x86-64 Linux machine with Docker and about 1 GB of free memory.
+      </p>
+
+      <p>
+        InterLude is nothing to do with the BBC. It uses stream addresses that aren't documented, so the BBC
+        could change something and break it at any time, and BBC streams and BBC Sounds may not play outside the
+        UK. It has no telemetry, and only talks to the BBC's servers and my speakers. It's written in Swift, on
+        the Mac and the server.
       </p>
 
     </article>
@@ -295,8 +286,7 @@
     </nav>
   </noscript>
 
-  <script src="js/nav.js?v=202611192000"></script>
-  <script src="js/contents.js?v=202611101800"></script>
+  <script src="js/nav.js?v=202612271200"></script>
 
   <!-- Default Statcounter code for Personal Site http://benbull.org -->
   <script type="text/javascript">

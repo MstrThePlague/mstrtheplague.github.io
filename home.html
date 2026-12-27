@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
+  <title>Home, an app for our house · benbull.org</title>
   <meta name="description" content="An app I made for our house. It shows and controls the heat pump, lights, battery, car and more, and works out what the heating costs.">
   <link rel="icon" type="image/png" href="images/home-icon.png">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=202611192000">
-  <link rel="stylesheet" href="home-demo.css?v=202611191900">
+  <link rel="stylesheet" href="styles.css?v=202612271200">
+  <link rel="stylesheet" href="home-demo.css?v=202612271200">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,12 +30,6 @@
 
     <div class="article-body">
 
-    <!-- Filled in from the article's h2s by js/contents.js -->
-    <nav class="toc" aria-labelledby="toc-title" hidden>
-      <h2 id="toc-title" class="label">On this page</h2>
-      <ul></ul>
-    </nav>
-
     <article class="prose">
 
       <p class="lead">
@@ -44,43 +38,42 @@
         machine and the cat flap in it as well. It also works out what the heating and hot water cost us, which is
         harder than it sounds with solar panels and a battery.
       </p>
+
       <p>
         It runs on a small server at home, and only the people who live here can get to it.
       </p>
 
-      <h2 id="why">Why</h2>
       <p>
-        We have a Mitsubishi Ecodan heat pump, and its own app, MELCloud, tells you very little. You can turn the
-        heating up and down, but you can't see whether the heat pump is working well, how much heat you got for your
-        electricity, or what it cost.
+        The heat pump is a Mitsubishi Ecodan, and its own app, MELCloud, tells you very little. You can turn the
+        heating up and down, but you can't see whether the heat pump is working well, how much heat you got for
+        your electricity, or what it cost.
       </p>
+
       <p>
         That was only one of the apps. The battery has Tesla's, the immersion diverter has myenergi's, the air
-        conditioners have Bosch's, and the lights, the charger, the car, the appliances and the cat flap each have
-        another. That's nine apps for one house, and none of them knows about the others. What I most wanted to know
-        was what the heating had cost that day, and I'd have needed at least three of them to work it out.
-      </p>
-      <p>
-        So I made one that talks to all of them and keeps a record of what they say.
+        conditioners have Bosch's, and the lights, the charger, the car, the appliances and the cat flap each
+        have another. That's nine apps for one house, and none of them knows about the others. What I most
+        wanted to know was what the heating had cost that day, and I'd have needed at least three of them to
+        work it out. So I made one that talks to all of them and keeps a record of what they say.
       </p>
 
-      <h2 id="iphone-to-web">It started as an iPhone app</h2>
       <p>
-        The first version was an iPhone app that talked to MELCloud. It worked, but it was only on my phone, and it could
-        only show what MELCloud was showing at that moment. I put it away the next day and started again with a web
-        app and a server behind it. The server checks everything around the clock and keeps its own history, and
-        anyone in the house can open it on whatever they have to hand.
-      </p>
-      <p>
-        It was called Heat Pump to begin with. Then the air conditioners and lights went in, and the name didn't make
-        sense any more.
+        The first version didn't go that far. It was an iPhone app that talked to MELCloud, and although it
+        worked, it was only on my phone, and it could only show what MELCloud was showing at that moment. I put
+        it away the next day and started again with a web app and a server behind it. The server checks
+        everything around the clock and keeps its own history, and anyone in the house can open it on whatever
+        they have to hand.
       </p>
 
-      <h2 id="now">Now</h2>
       <p>
-        The first tab is called Now. The room temperature is at the top, and below it there's a moving picture of the
-        heat pump that shows where the water is going: round the radiators, into the hot water tank, or nowhere. It says
-        what's happening in words too.
+        It was called Heat Pump to begin with. Then the air conditioners and lights went in, and the name didn't
+        make sense any more.
+      </p>
+
+      <p>
+        The first tab is called Now. The room temperature is at the top, and below it there's a moving picture
+        of the heat pump that shows where the water is going: round the radiators, into the hot water tank, or
+        nowhere. It says what's happening in words too.
       </p>
 
       <div class="shots two">
@@ -173,42 +166,36 @@
       </div>
 
       <p>
-        Further down there are tiles for everything else, like where the power is coming from, how charged the car is,
-        whether the dishwasher has finished, and whether the cat is in or out. If something's under way it moves to the
-        top.
-      </p>
-      <p>
-        I made a text version as well, for a Raspberry Pi 400. Type <code>now</code> in the terminal and you get the same
-        page, which keeps itself up to date.
+        Further down the Now tab there are tiles for everything else, like where the power is coming from, how
+        charged the car is, whether the dishwasher has finished, and whether the cat is in or out. If
+        something's under way it moves to the top. I made a text version as well, for a Raspberry Pi 400. Type
+        <code>now</code> in the terminal and you get the same page, which keeps itself up to date.
       </p>
 
-      <h2 id="true-cost">What the heating costs</h2>
       <p>
-        This is the part I most wanted. MELCloud says how much electricity the heat pump used in a day, but not when it
-        used it, and that matters. Grid power is cheap at night and dearer in the day, and power from the solar panels or
-        the battery has a cost of its own.
-      </p>
-      <p>
-        Tesla keeps a record, every five minutes, of where the house's power came from. The app uses that to price each
-        quarter of an hour separately:
-      </p>
-      <ul>
-        <li><strong>Grid</strong> power costs whatever the tariff says at that time of day.</li>
-        <li><strong>Solar</strong> costs the export rate, because that's what we'd have been paid if we'd sold it
-          instead.</li>
-        <li><strong>Battery</strong> power costs whatever it cost to fill the battery, as a running average, plus what's
-          lost on the way in and out.</li>
-      </ul>
-      <p>
-        The server checks the heat pump every two minutes, so it knows when it was really working and can share the
-        day's electricity out to match. Spare solar that goes into the hot water tank is counted separately. If some of
-        that is missing it still gives a figure, but marks it as an estimate.
+        Then there's the cost, which is the part I most wanted. MELCloud says how much electricity the heat pump
+        used in a day, but not when it used it, and that matters. Grid power is cheap at night and dearer in the
+        day, and power from the solar panels or the battery has a cost of its own.
       </p>
 
-      <h2 id="reports">History and reports</h2>
       <p>
-        History has the temperatures, the compressor, and the time spent on heating and hot water. Reports adds it all
-        up by month and year, and compares it with the same days a year earlier.
+        Tesla keeps a record, every five minutes, of where the house's power came from, and the app uses that to
+        price each quarter of an hour separately. Power from the grid costs whatever the tariff says at that
+        time of day. Solar costs the export rate, because that's what we'd have been paid if we'd sold it
+        instead. Power from the battery costs whatever it cost to fill it, as a running average, plus what's
+        lost on the way in and out.
+      </p>
+
+      <p>
+        The server checks the heat pump every two minutes, so it knows when it was really working and can share
+        the day's electricity out to match. Spare solar that goes into the hot water tank is counted separately.
+        If some of that is missing it still gives a figure, but marks it as an estimate.
+      </p>
+
+      <p>
+        For looking back, there's a History tab with the temperatures, the compressor, and the time spent on
+        heating and hot water. Reports adds it all up by month and year, and compares it with the same days a
+        year earlier.
       </p>
 
       <figure class="shot-single narrow">
@@ -233,37 +220,37 @@
             <div class="hd-tabs"><span><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg>Now</span><span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2.2" /><circle cx="15" cy="17" r="2.2" /></svg>Control</span><span><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 3 5-6" /></svg>History</span><span class="on"><svg viewBox="0 0 24 24"><path d="M6 20v-8M12 20V5M18 20v-11" /></svg>Reports</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>Settings</span></div>
           </div>
         </div>
-        <figcaption><strong>Reports.</strong> How much heat we got for the electricity, and what it cost.</figcaption>
+        <figcaption><strong>Reports.</strong> How much heat we got for the electricity, and what it cost. The
+          numbers are made up.</figcaption>
       </figure>
 
       <p>
-        The big number is the COP, which is how many kWh of heat you get from each kWh of electricity. A cold month
-        needs more heat than a mild one, so it isn't fair to put two side by side as they are. The reports allow for
-        that with heating degree days, a measure of how cold it's been, and wait until a month has had at least 50 of
-        them so a few chilly days don't throw it off. You can save a report as a PDF, or the history as a spreadsheet.
+        The big number in a report is the COP, which is how many kWh of heat you get from each kWh of
+        electricity. A cold month needs more heat than a mild one, so it isn't fair to put two side by side as
+        they are. The reports allow for that with heating degree days, a measure of how cold it's been, and wait
+        until a month has had at least 50 of them so a few chilly days don't throw it off. You can save a report
+        as a PDF, or the history as a spreadsheet.
       </p>
 
-      <h2 id="control">Changing things, carefully</h2>
       <p>
-        It can change things as well as show them: the heating, the hot water, holiday mode, the air conditioners, the
-        lights and the battery.
-      </p>
-      <p>
-        I was careful about that. For a while the app could only watch the air conditioners and the lights, and I
-        turned their controls on once I was happy with it. Every change goes in a log with who made it. Changes made in
-        the other apps are logged too, so if someone turns the thermostat up in MELCloud, it shows.
-      </p>
-      <p>
-        It sends a notification when something needs one of us, like a fault on the heat pump, a device that has stopped
-        answering, or a storm warning that has the battery charging from the grid. There's a Help section too, for
-        everyone in the house and not just me, with the heat pump's fault codes and what to try.
+        The app can change things as well as show them: the heating, the hot water, holiday mode, the air
+        conditioners, the lights and the battery. I was careful about that. For a while it could only watch the
+        air conditioners and the lights, and I turned their controls on once I was happy with it. Every change
+        goes in a log with who made it. Changes made in the other apps are logged too, so if someone turns the
+        thermostat up in MELCloud, it shows.
       </p>
 
-      <h2 id="looks">The silly bits</h2>
       <p>
-        It's our own app, so I could do what I liked with it. As well as the standard look there's Teletext, Neon
-        Terminal, Control Room, Blueprint and Broadsheet. Each one has its own header and footer as well as its own
-        colours.
+        It sends a notification when something needs one of us, like a fault on the heat pump, a device that has
+        stopped answering, or a storm warning that has the battery charging from the grid. There's a Help
+        section too, for everyone in the house and not just me, with the heat pump's fault codes and what to
+        try.
+      </p>
+
+      <p>
+        And because it's our own app, I could do what I liked with the way it looks. As well as the standard
+        look there's Teletext, Neon Terminal, Control Room, Blueprint and Broadsheet. Each one has its own
+        header and footer as well as its own colours.
       </p>
 
       <figure class="shot-single narrow">
@@ -322,30 +309,30 @@
       <p>
         It also dresses up for certain days: Halloween, Christmas, New Year's Eve with fireworks, midsummer and
         midwinter, and the Perseid and Leonid meteor showers. There's a birthday one that only the person whose
-        birthday it is gets to see. And now and then a tile marks something from the house itself, like how much the
-        solar panels made on Midsummer's Day.
+        birthday it is gets to see. And now and then a tile marks something from the house itself, like how much
+        the solar panels made on Midsummer's Day.
       </p>
 
-      <h2 id="how-its-built">How it's built</h2>
-      <ul>
-        <li>The server is Python with FastAPI, and everything is stored in SQLite.</li>
-        <li>The web app is Svelte 5 and TypeScript, built with Vite. On a phone you add it to the Home Screen and it
-          opens like any other app.</li>
-        <li>It's one Docker container on the home server, and we reach it over Tailscale. Tailscale knows who's asking,
-          so there's no separate sign-in.</li>
-        <li>The passwords and tokens for all those services are encrypted, and the key is kept away from the data and
-          the nightly backups.</li>
-        <li>It never asks a device for news more than once a minute, and backs off if a service says it's busy.</li>
-        <li>There's a demo mode with pretend devices and a year of made-up history, so I can try things without touching
-          the real heat pump. The previews on this page use its made-up numbers.</li>
-        <li>There are over 400 tests, and it won't deploy unless they pass.</li>
-      </ul>
-
-      <h2 id="small-print">The small print</h2>
       <p>
-        There's no download and no public code, because it's built around the things in our house. It has no connection
-        with any of the companies that make them. Several of the services don't publish how their apps talk to them, so
-        any of them could change and break part of it without warning. When that happens, I'll fix it.
+        Behind all that, the server is Python with FastAPI, and everything is stored in SQLite. The web app is
+        Svelte 5 and TypeScript, built with Vite, and on a phone you add it to the Home Screen and it opens like
+        any other app. It all runs in one Docker container on the home server, and we reach it over Tailscale,
+        which knows who's asking, so there's no separate sign-in. The passwords and tokens for the services it
+        talks to are encrypted, and the key is kept away from the data and the nightly backups.
+      </p>
+
+      <p>
+        It never asks a device for news more than once a minute, and backs off if a service says it's busy.
+        There are over 400 tests, and it won't deploy unless they pass. There's also a demo mode with pretend
+        devices and a year of made-up history, so I can try things without touching the real heat pump. The
+        previews on this page use its made-up numbers.
+      </p>
+
+      <p>
+        There's no download and no public code, because it's built around the things in our house. It has no
+        connection with any of the companies that make them. Several of the services don't publish how their
+        apps talk to them, so any of them could change and break part of it without warning. When that happens,
+        I'll fix it.
       </p>
 
     </article>
@@ -372,9 +359,8 @@
     </nav>
   </noscript>
 
-  <script src="js/nav.js?v=202611192000"></script>
-  <script src="js/contents.js?v=202611101800"></script>
-  <script src="js/home-demo.js?v=202612260900"></script>
+  <script src="js/nav.js?v=202612271200"></script>
+  <script src="js/home-demo.js?v=202612271200"></script>
 
   <!-- Default Statcounter code for Personal Site http://benbull.org -->
   <script type="text/javascript">

@@ -774,11 +774,53 @@
   color: #000;
 }
 
-/* Hold still offscreen, and for anyone who has asked for less motion */
+/* The pause button above each set of previews, added by js/home-demo.js */
+
+.hd-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 400 0.8125rem var(--mono);
+  cursor: pointer;
+}
+
+.hd-toggle:hover {
+  color: var(--accent);
+}
+
+.hd-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hd-toggle + .shots,
+.hd-toggle + .shot-single {
+  margin-top: 0.5rem;
+}
+
+/* Hold still offscreen, when paused, and for anyone who has asked for less motion */
 
 .hd-phone.hd-paused *,
-.hd-phone.hd-paused *::before {
+.hd-phone.hd-paused *::before,
+.hd-phone.hd-stopped *,
+.hd-phone.hd-stopped *::before {
   animation-play-state: paused !important;
+}
+
+/* A value caught mid-fade by the pause button shows in full */
+.hd-phone.hd-stopped .hd-row-value.hd-changed {
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

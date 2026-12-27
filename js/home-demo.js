@@ -1,7 +1,8 @@
 // Brings the Home app previews on home.html to life with the demo's made-up data: the heat
 // pump switches between the radiators and the tank, Control changes a setting now and then,
 // Reports counts up and flips between Month and Year, and the Teletext clock ticks. Each phone
-// only runs while it's on screen. With less motion asked for, everything stays as first drawn.
+// only runs while it's on screen, and a button above each set pauses them all. With less motion
+// asked for, everything stays as first drawn.
 (function () {
   'use strict';
 
@@ -217,8 +218,37 @@
     });
   }
 
+  // The pause buttons. This is separate from hd-paused, which the observer sets as phones scroll by.
+  var stopped = reduced;
+  var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  var buttons = [];
+  function show() {
+    phones.forEach(function (phone) {
+      phone.classList.toggle('hd-stopped', stopped);
+    });
+    buttons.forEach(function (button) {
+      button.innerHTML = (stopped ? PLAY : PAUSE) + (stopped ? 'Start the previews' : 'Pause the previews');
+    });
+  }
+  if (!reduced) {
+    document.querySelectorAll('.shots, .shot-single').forEach(function (group) {
+      if (!group.querySelector('.hd-phone')) return;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'hd-toggle';
+      button.addEventListener('click', function () {
+        stopped = !stopped;
+        show();
+      });
+      group.parentNode.insertBefore(button, group);
+      buttons.push(button);
+    });
+  }
+  show();
+
   setInterval(function () {
-    if (document.hidden) return;
+    if (stopped || document.hidden) return;
     ticks.forEach(function (tick) {
       if (visible.has(tick.phone)) tick.fn();
     });

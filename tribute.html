@@ -34,8 +34,9 @@
     }
   }
   </script>
+  <link rel="icon" type="image/png" href="images/icon-quiet.png">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=202611192000">
+  <link rel="stylesheet" href="styles.css?v=202612271200">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,18 +61,14 @@
         Tom Fletcher-Jones, my wonderful friend, passed away in March 2026 after a long illness. He was 48 years old. I met Tom
         at school and we went through important early life events together, then college, then university and then out
         into the adult world. He was sage-like in his wisdom and generous with his time. His life wasn't long enough for
-        those of us that loved him, I thought the quote below would be appropriate.
+        those of us that loved him. I thought the quote below would be appropriate.
       </p>
       <blockquote class="tom-quote">
         <p>
-          &ldquo;I would rather be ashes than dust!<br>
-          I would rather that my spark should burn out<br>
-          in a brilliant blaze than it should be stifled by dry-rot.<br>
-          I would rather be a superb meteor, every atom<br>
-          of me in magnificent glow, than a sleepy and permanent planet.<br>
-          The function of man is to live, not to exist.<br>
-          I shall not waste my days trying to prolong them.<br>
-          I shall use my time.&rdquo;
+          &ldquo;I would rather be ashes than dust! I would rather that my spark should burn out in a brilliant blaze than
+          it should be stifled by dry-rot. I would rather be a superb meteor, every atom of me in magnificent glow, than a
+          sleepy and permanent planet. The proper function of man is to live, not to exist. I shall not waste my days in
+          trying to prolong them. I shall use my time.&rdquo;
         </p>
         <footer class="label">&mdash; <cite>Jack London, 1916</cite></footer>
       </blockquote>
@@ -81,22 +78,23 @@
     </article>
 
     <!-- Photos of Tom, from images/tom/. Each one is a
-         <figure class="wall-photo"><img src="images/tom/…" alt="…" width="…" height="…" loading="lazy"></figure>
+         <figure class="wall-photo"><a href="images/tom/large/…"><img src="images/tom/…" alt="…" width="…" height="…" loading="lazy"></a></figure>
+         where the link goes to a larger black-and-white copy.
          The wall stays hidden until it has at least one photo. -->
     <section class="tom-wall" aria-label="Photographs of Tom">
       <div class="wall-photos">
-        <figure class="wall-photo"><img src="images/tom/tom-1.jpg" width="480" height="640" loading="lazy"
-            alt="Tom as a teenager with long blond hair swept to one side, smiling at the camera."></figure>
-        <figure class="wall-photo"><img src="images/tom/tom-2.jpg" width="480" height="780" loading="lazy"
-            alt="Tom outdoors in a long jacket and small round sunglasses, posing in front of a flowering hedge."></figure>
-        <figure class="wall-photo"><img src="images/tom/tom-3.jpg" width="480" height="640" loading="lazy"
-            alt="Tom with tousled hair and light stubble, in a white T-shirt with a Jamiroquai logo."></figure>
-        <figure class="wall-photo"><img src="images/tom/tom-5.jpg" width="480" height="728" loading="lazy"
-            alt="Tom with a beard, in a waistcoat and tie, sitting on a red chair and laughing."></figure>
-        <figure class="wall-photo wide"><img src="images/tom/tom-4.jpg" width="800" height="566" loading="lazy"
-            alt="Tom in a student bedroom, grinning round at the camera, with posters on the door and a Guinness sign behind him."></figure>
-        <figure class="wall-photo wide"><img src="images/tom/tom-6.jpg" width="800" height="568" loading="lazy"
-            alt="Tom sitting on a log in the woods, holding a curly brown dog on his lap."></figure>
+        <figure class="wall-photo"><a href="images/tom/large/tom-1.jpg"><img src="images/tom/tom-1.jpg" srcset="images/tom/tom-1.jpg 480w, images/tom/large/tom-1.jpg 900w" sizes="(max-width: 600px) 45vw, 298px" width="480" height="640" loading="lazy"
+            alt="Tom as a teenager with long blond hair swept to one side, smiling at the camera."></a></figure>
+        <figure class="wall-photo"><a href="images/tom/large/tom-2.jpg"><img src="images/tom/tom-2.jpg" srcset="images/tom/tom-2.jpg 480w, images/tom/large/tom-2.jpg 739w" sizes="(max-width: 600px) 45vw, 298px" width="480" height="780" loading="lazy"
+            alt="Tom outdoors in a long jacket and small round sunglasses, posing in front of a flowering hedge."></a></figure>
+        <figure class="wall-photo"><a href="images/tom/large/tom-3.jpg"><img src="images/tom/tom-3.jpg" srcset="images/tom/tom-3.jpg 480w, images/tom/large/tom-3.jpg 900w" sizes="(max-width: 600px) 45vw, 298px" width="480" height="640" loading="lazy"
+            alt="Tom with tousled hair and light stubble, in a white T-shirt with a Jamiroquai logo."></a></figure>
+        <figure class="wall-photo"><a href="images/tom/large/tom-5.jpg"><img src="images/tom/tom-5.jpg" srcset="images/tom/tom-5.jpg 480w, images/tom/large/tom-5.jpg 697w" sizes="(max-width: 600px) 45vw, 298px" width="480" height="728" loading="lazy"
+            alt="Tom with a beard, in a waistcoat and tie, sitting on a red chair and laughing."></a></figure>
+        <figure class="wall-photo wide"><a href="images/tom/large/tom-4.jpg"><img src="images/tom/tom-4.jpg" srcset="images/tom/tom-4.jpg 800w, images/tom/large/tom-4.jpg 1200w" sizes="(max-width: 600px) 90vw, 608px" width="800" height="566" loading="lazy"
+            alt="Tom in a student bedroom, grinning round at the camera, with posters on the door and a Guinness sign behind him."></a></figure>
+        <figure class="wall-photo wide"><a href="images/tom/large/tom-6.jpg"><img src="images/tom/tom-6.jpg" srcset="images/tom/tom-6.jpg 800w, images/tom/large/tom-6.jpg 1000w" sizes="(max-width: 600px) 90vw, 608px" width="800" height="568" loading="lazy"
+            alt="Tom sitting on a log in the woods, holding a curly brown dog on his lap."></a></figure>
       </div>
     </section>
 
@@ -123,7 +121,7 @@
     </nav>
   </noscript>
 
-  <script src="js/nav.js?v=202611192000"></script>
+  <script src="js/nav.js?v=202612271200"></script>
 
   <!-- Default Statcounter code for Personal Site http://benbull.org -->
   <script type="text/javascript">

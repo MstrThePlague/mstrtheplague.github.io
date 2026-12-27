@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HD60 Pro for macOS</title>
-  <meta name="description" content="How I wrote a driver and a player to get an Elgato HD60 Pro, a PCIe HDMI capture card, working on an Apple Silicon Mac.">
+  <title>HD60 Pro for macOS · benbull.org</title>
+  <meta name="description" content="How I wrote a driver and a player to get an Elgato HD60 Pro, a PCIe HDMI capture card, working on an Apple silicon Mac.">
   <link rel="icon" type="image/png" href="images/hd60-player-icon.png">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=202611192000">
+  <link rel="stylesheet" href="styles.css?v=202612271200">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,17 +29,12 @@
 
     <div class="article-body">
 
-    <!-- Filled in from the article's h2s by js/contents.js -->
-    <nav class="toc" aria-labelledby="toc-title" hidden>
-      <h2 id="toc-title" class="label">On this page</h2>
-      <ul></ul>
-    </nav>
-
     <article class="prose">
 
       <p class="lead">
-        The HD60 Pro is an HDMI capture card that goes in a PCIe slot. Elgato only ever made a Windows driver for it,
-        so I wrote one for Apple Silicon Macs, and a small player to go with it. Whatever is plugged into the card
+        The HD60 Pro is a card that goes inside a computer and takes in the picture from an HDMI lead, from a games
+        console for instance. Elgato only ever made a Windows driver for it, so I wrote one for Apple silicon Macs, and
+        a small player to go with it. Whatever is plugged into the card
         shows up in a window on the Mac, with sound, at 60 frames a second. Most of it was worked out over two days of
         trial and error.
       </p>
@@ -48,55 +43,60 @@
         <a class="pill button" href="https://github.com/MstrThePlague/HD60MacOS">HD60 Pro for macOS on GitHub</a>
       </p>
 
-      <h2 id="why">Why</h2>
       <p>
-        I had the card, a MacBook Air and a MiSTer FPGA I wanted to play through it. A MacBook has nowhere to put a
-        PCIe card, so mine sits in a Razer Core X, a Thunderbolt 3 enclosure. The Mac could see the card in there, but
-        with no driver that was as far as it went.
+        I had the card, a MacBook Air and a MiSTer, a small box that recreates old consoles and computers, which
+        I wanted to play through it. A MacBook has nowhere to put a PCIe card, so mine sits in a Razer Core X, a
+        Thunderbolt 3 enclosure. The Mac could see the card in there, but with no driver that was as far as it
+        went.
       </p>
 
-      <h2 id="starting">Where I started</h2>
       <p>
-        I didn't start from nothing. The card has a small ARM computer on it, and you talk to it by leaving commands in
-        a mailbox in the card's memory. Someone had already worked that out, along with how to start a capture, and
-        published a Linux driver. I ported what they'd found to DriverKit, which is how you write drivers on a modern
-        Mac, and checked it against Elgato's Windows driver as I went. None of Elgato's code or firmware is in my
-        version.
+        I didn't start from nothing. The card has a small ARM computer on it, and you talk to it by leaving
+        commands in a mailbox in the card's memory. Someone had already worked that out, along with how to start
+        a capture, and published a Linux driver. I ported what they'd found to DriverKit, which is how you write
+        drivers on a modern Mac, and checked it against Elgato's Windows driver as I went. None of Elgato's code
+        or firmware is in my version.
       </p>
 
-      <h2 id="how-it-went">How it went</h2>
       <p>
-        Lots of small experiments. I couldn't assume anything until I'd seen it happen on the real card.
-      </p>
-      <p>
-        First I just wanted the driver to load, find the card and get an answer out of it. Then I gave the card some
-        memory to write into, which worked first time. The chip that receives the HDMI signal wouldn't come out of
-        reset until I copied its start-up sequence from the Linux driver, with one pin the opposite way round for this
-        card. After that it locked on to the MiSTer straight away, at 720p60.
-      </p>
-      <p>
-        Getting actual frames took the longest. Nothing arrived at all until I added a step that switches the receiver
-        to the sync mode the card expects. Then whole frames turned up exactly where I'd asked for them. The first one
-        was grey noise with a gradient, which doesn't sound like much, but it was the MiSTer's screensaver and I
-        recognised it.
-      </p>
-      <p>
-        For live video, the card sent one frame and then stopped. It turned out to be waiting for me to hand each
-        buffer back before it would send another. Once I did, it held 60 frames a second, with the Mac's own hardware
-        doing the decoding. Sound came after that, once I'd found the right settings and given it buffers of its own.
-      </p>
-      <p>
-        Anything moving still looked smeared, and I spent a while blaming my own code. It was the card's compression
-        setting. The Windows default leaves halos around text, but turned right up the picture is crisp, at 7 to 9
-        Mbit/s. The player starts there now, and backs off if a picture is too busy for the card to keep up with.
-      </p>
-      <p>
-        Then some tidying up. The driver used to keep checking whether a frame was ready, and now it waits to be told,
-        which took it from about 600 wake-ups a second to about 160. I also fixed a deadlock when whatever's plugged in
-        reboots, so the picture comes back by itself.
+        From there it was lots of small experiments, because I couldn't assume anything until I'd seen it happen
+        on the real card. First I just wanted the driver to load, find the card and get an answer out of it.
+        Then I gave the card some memory to write into, which worked first time. The chip that receives the HDMI
+        signal wouldn't come out of reset until I copied its start-up sequence from the Linux driver, with one
+        pin the opposite way round for this card. After that it locked on to the MiSTer straight away, at
+        720p60.
       </p>
 
-      <h2 id="the-pieces">The pieces</h2>
+      <p>
+        Getting actual frames took the longest. Nothing arrived at all until I added a step that switches the
+        receiver to the sync mode the card expects. Then whole frames turned up exactly where I'd asked for
+        them. The first one was grey noise with a gradient, which doesn't sound like much, but it was the
+        MiSTer's screensaver and I recognised it.
+      </p>
+
+      <p>
+        For live video, the card sent one frame and then stopped. It turned out to be waiting for me to hand
+        each buffer back before it would send another. Once I did, it held 60 frames a second, with the Mac's
+        own hardware doing the decoding. Sound came after that, once I'd found the right settings and given it
+        buffers of its own.
+      </p>
+
+      <p>
+        Anything moving still looked smeared, and I spent a while blaming my own code. It was the card's
+        compression setting. The Windows default leaves halos around text, but turned right up the picture is
+        crisp, at 7 to 9 Mbit/s. The player starts there now, and backs off if a picture is too busy for the
+        card to keep up with.
+      </p>
+
+      <p>
+        Then there was some tidying up. The driver used to keep checking whether a frame was ready, and now it
+        waits to be told, which took it from about 600 wake-ups a second to about 160. I also fixed a deadlock
+        when whatever's plugged in reboots, so the picture comes back by itself.
+      </p>
+
+      <p>
+        It ended up as two apps, one for the driver and one for the picture.
+      </p>
 
       <div class="icon-pair">
         <figure>
@@ -112,56 +112,54 @@
       </div>
 
       <p>
-        There's also a little diagnostics tool that reads the state of the HDMI receiver. I made it to work out why
-        there was no picture, and I used it a lot.
+        There's also a little diagnostics tool that reads the state of the HDMI receiver. I made it to work out
+        why there was no picture, and I used it a lot.
       </p>
 
-      <h2 id="what-works">What works, and what doesn't</h2>
-      <ul>
-        <li>Picture and sound work from 480p to 1080p, as long as the source is progressive. I've only tested 720p60
-          and 1080p60, both from the MiSTer.</li>
-        <li>Interlaced sources don't work.</li>
-        <li>Very busy, noisy pictures at 1080p can be too much for the card's encoder. Games are fine.</li>
-        <li>I've only run it on my own setup. I don't know how it behaves with another Mac, enclosure or revision of
-          the card, and I haven't measured the latency properly.</li>
-      </ul>
-
-      <h2 id="security">The security problem</h2>
       <p>
-        Apple decides who's allowed to write this kind of driver, and you have to ask for permission. I haven't got it.
-        For now the driver only runs with System Integrity Protection switched off and some of the Mac's entitlement
-        checks relaxed, which does make the Mac less secure. I wouldn't do it on a machine that matters. I've drafted
-        a request to Apple, and if they say yes it could run with everything switched back on.
+        Picture and sound work from 480p to 1080p, as long as the source is progressive, though I've only tested
+        720p60 and 1080p60, both from the MiSTer. Interlaced sources don't work. Very busy, noisy pictures at
+        1080p can be too much for the card's encoder, but games are fine. I've only run it on my own setup, so I
+        don't know how it behaves with another Mac, enclosure or revision of the card, and I haven't measured
+        the latency properly.
       </p>
 
-      <h2 id="get-a-copy">The code</h2>
       <p>
-        It's all in the <a href="https://github.com/MstrThePlague/HD60MacOS">repository on GitHub</a>, with a setup
-        guide and my notes from along the way. There's nothing ready-made to download, so you'd have to build it in
-        Xcode, and do read the security warning in the setup guide first. If you've got one of these cards and get
-        stuck, or just want to talk about how it works, use <strong>Reach out</strong> in the menu.
+        The bigger problem is security. Apple decides who's allowed to write this kind of driver, and you have
+        to ask for permission. I haven't got it. For now the driver only runs with System Integrity Protection
+        switched off and some of the Mac's entitlement checks relaxed, which does make the Mac less secure. I
+        wouldn't do it on a machine that matters. I've drafted a request to Apple, and if they say yes it could
+        run with everything switched back on.
       </p>
 
-      <h2 id="credits">Credits and the small print</h2>
       <p>
-        I couldn't have done this without
-        <a href="https://github.com/Wolffyx/hd60pro-linux-driver">Wolffyx's HD60 Pro Linux driver</a>, which itself
-        builds on Steven Toth's <em>hdcapm</em>, where the video receiver chip is described. My version has the same
-        licence as the code it's built on, version 2 of the GPL only.
+        The code is all in the <a href="https://github.com/MstrThePlague/HD60MacOS">repository on GitHub</a>,
+        with a setup guide and my notes from along the way. There's nothing ready-made to download, so you'd
+        have to build it in Xcode, and do read the security warning in the setup guide first. If you've got one
+        of these cards and get stuck, or just want to talk about how it works, use <strong>Write to me</strong>
+        in the menu.
       </p>
+
       <p>
-        Elgato, Game Capture and HD60 are trademarks of their owners. This is a personal project and Elgato has nothing
-        to do with it.
+        I couldn't have done this without <a href="https://github.com/Wolffyx/hd60pro-linux-driver">Wolffyx's
+        HD60 Pro Linux driver</a>, which itself builds on Steven Toth's <em>hdcapm</em>, where the video
+        receiver chip is described. My version has the same licence as the code it's built on, version 2 of the
+        GPL only.
+      </p>
+
+      <p>
+        Elgato, Game Capture and HD60 are trademarks of their owners. This is a personal project and Elgato has
+        nothing to do with it.
       </p>
 
     </article>
 
     </div>
 
-    <a class="next-project" href="interlude.html">
+    <a class="next-project" href="home.html">
       <span>
         <span class="label">Next project</span>
-        <span class="next-title">InterLude</span>
+        <span class="next-title">Home</span>
       </span>
       <span class="next-arrow" aria-hidden="true">&rarr;</span>
     </a>
@@ -178,8 +176,7 @@
     </nav>
   </noscript>
 
-  <script src="js/nav.js?v=202611192000"></script>
-  <script src="js/contents.js?v=202611101800"></script>
+  <script src="js/nav.js?v=202612271200"></script>
 
   <!-- Default Statcounter code for Personal Site http://benbull.org -->
   <script type="text/javascript">

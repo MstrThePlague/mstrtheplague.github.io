@@ -87,6 +87,9 @@
   document.body.insertBefore(header, document.body.firstChild);
   document.body.insertBefore(skip, header);
 
+  // Pages marked "quiet" (the Tom page) end with the page itself: no footer
+  if (document.body.classList.contains('quiet')) return;
+
   // Footer: an honest note, when the site last changed, and the fish
   var footer = document.createElement('footer');
   footer.className = 'site-footer';
@@ -97,17 +100,11 @@
   note.textContent = 'No ads, no feeds, just a quiet visit counter.' + (when ? ' · ' + when : '');
   footer.appendChild(note);
 
-  // Pages marked "quiet" (the Tom page) keep the footer plain: no counter line, no fish
-  if (document.body.classList.contains('quiet')) {
-    note.textContent = when;
-  } else {
-    var fish = document.createElement('a');
-    fish.className = 'fish';
-    fish.href = 'twister.html';
-    fish.setAttribute('aria-label', 'Something swims here');
-    fish.textContent = '><(((º>';
-    footer.appendChild(fish);
-  }
+  var fish = document.createElement('span');
+  fish.className = 'fish';
+  fish.setAttribute('aria-hidden', 'true');
+  fish.textContent = '><(((º>';
+  footer.appendChild(fish);
 
   document.body.appendChild(footer);
 })();
