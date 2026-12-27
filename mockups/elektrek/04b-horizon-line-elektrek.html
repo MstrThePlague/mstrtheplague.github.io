@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElekTrek — Mockup 4b: Horizon Line with your content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#EDE6D6;--sand2:#E3DAC5;--teal:#1E4A4F;--sun:#D08A3C;--rust:#9A5A17}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--teal);font-family:Karla,'Gill Sans',sans-serif;font-size:19px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:'Libre Baskerville',Baskerville,Georgia,serif;font-weight:400;text-wrap:balance}
+.cap{text-transform:uppercase;letter-spacing:.24em;font-size:12px;font-weight:500}
+.sun{color:var(--rust)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.word{font-family:'Libre Baskerville',Baskerville,serif;font-size:30px;letter-spacing:.04em}
+nav{display:flex;gap:32px;align-items:center}
+.pill{display:inline-block;border:1.5px solid var(--teal);border-radius:999px;padding:13px 26px;background:var(--teal);color:var(--sand);cursor:pointer}
+.pill.ghost{background:none;color:var(--teal)}
+.hero{text-align:center;padding:64px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(40px,6.2vw,80px);line-height:1.12;max-width:14ch;margin:18px auto 24px}
+.hero h1 em{color:var(--sun)}
+.hero p{max-width:31em;margin:0 auto 34px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.line{display:block;width:100%;height:auto;margin-top:28px}
+section.wrap{padding-top:100px;padding-bottom:100px}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.2;margin:14px 0 22px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden}
+.arch img{object-position:94% 50%}
+.intro .pill{margin-top:28px}
+.wrap.vans{padding-top:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{aspect-ratio:1/1.25;border-radius:999px 999px 14px 14px;overflow:hidden}
+.cta{background:var(--teal);color:var(--sand);border-radius:36px;text-align:center;padding:84px 32px 0;overflow:hidden}
+.cta h2{max-width:20ch;margin:0 auto 22px}
+.cta p{max-width:31em;margin:0 auto 30px}
+.cta .pill{background:var(--sun);border-color:var(--sun);color:#1b2b2d;font-weight:700}
+.sunrise{width:220px;height:110px;border-radius:220px 220px 0 0;background:var(--sun);margin:56px auto 0}
+.touch{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.touch p+p{margin-top:1em}
+.reach{margin-top:32px;border-top:2.5px dashed rgba(30,74,79,.45);padding-top:26px;display:grid;gap:18px}
+.reach dt{margin-bottom:2px}
+.reach dd{font-family:'Libre Baskerville',serif;font-size:22px;overflow-wrap:anywhere}
+.reach a:hover{color:var(--rust)}
+form{background:var(--sand2);border-radius:36px;padding:44px 40px;display:grid;gap:22px}
+form .cap{display:block;margin-bottom:8px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--sand);border:1.5px solid rgba(30,74,79,.55);border-radius:16px;padding:12px 16px}
+textarea{min-height:140px;resize:vertical;display:block}
+.agree{display:grid;grid-template-columns:22px 1fr;gap:14px;font-size:16px;line-height:1.5}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal)}
+form small{font-size:15px}
+#note:empty{margin-top:-22px}
+form button{font-family:inherit;justify-self:start}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer.wrap{padding-top:40px;padding-bottom:48px}
+@media(max-width:820px){
+  nav a:not(.pill){display:none}
+  .word{font-size:26px}
+  .hero{padding-top:36px}
+  .line{width:190%;margin-left:-22%}
+  .wrap{padding-left:24px;padding-right:24px}
+  section.wrap{padding-top:72px;padding-bottom:72px}
+  .wrap.vans{padding-top:0}
+  .intro,.touch{grid-template-columns:1fr;gap:44px}
+  .cards{grid-template-columns:1fr 1fr;gap:16px}
+  .card:nth-child(2){grid-column:1/-1;grid-row:1;aspect-ratio:1/1.1}
+  .cta{padding:64px 24px 0}
+  form{padding:32px 24px;border-radius:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="word" href="#">ElekTrek</a>
+  <nav class="cap"><a href="#">Home</a><a href="#campers">Campers</a><a class="pill" href="#contact">Contact</a></nav>
+</header>
+</div>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <span class="cap">Electric campervan conversions</span>
+    <h1>Electric campervans for <em>cleaner travel</em></h1>
+    <p>Explore the future of travel with our unique campervans.</p>
+    <div class="btns"><a class="pill cap" href="#campers">Discover more</a><a class="pill ghost cap" href="#contact">Contact us</a></div>
+  </div>
+  <svg class="line" viewBox="0 0 1400 260" aria-hidden="true">
+    <path d="M904,220 A36,36 0 0 1 976,220 Z" fill="#D08A3C"/>
+    <g fill="none" stroke="#1E4A4F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160,220 L550,220 L550,128 Q550,105 573,105 L590,105 L590,60 L768,103 L778,105 Q803,105 817,128 L845,172 Q862,180 862,200 L862,220 L1500,220"/>
+      <line x1="590" y1="105" x2="768" y2="105"/><line x1="634" y1="220" x2="778" y2="220"/>
+      <path d="M740,128 L803,128 L828,166 L740,166 Z"/>
+      <circle cx="610" cy="220" r="22" fill="#EDE6D6"/><circle cx="802" cy="220" r="22" fill="#EDE6D6"/>
+      <line x1="138" y1="214" x2="126" y2="214"/><line x1="138" y1="226" x2="126" y2="226"/>
+      <path d="M1090,206 q14,-12 28,0 M1130,196 q14,-12 28,0" stroke-width="3"/>
+    </g>
+    <rect x="138" y="208" width="24" height="24" rx="5" fill="#1E4A4F"/>
+  </svg>
+</div>
+
+<section class="wrap intro" id="campers">
+  <div class="arch"><img src="photos/sunset.webp" width="1600" height="1200" alt="White ElekTrek campervan with its roof raised, parked on grass above a river at sunset"></div>
+  <div>
+    <span class="cap sun">Electric campervans</span>
+    <h2>Expertly handbuilt electric campers</h2>
+    <p>At ElekTrek, every conversion is a one-of-a-kind, fully electric campervan, skillfully handcrafted to combine green technology with an eye on sustainability.</p>
+    <a class="pill cap" href="#contact">Learn more</a>
+  </div>
+</section>
+
+<section class="wrap vans">
+  <div class="cards">
+    <div class="card"><img style="object-position:88% 50%" src="photos/valley.webp" width="1600" height="1200" loading="lazy" alt="White electric van parked in a mountain valley in autumn colour"></div>
+    <div class="card"><img style="object-position:32% 50%" src="photos/awning.webp" width="1600" height="1200" loading="lazy" alt="ElekTrek camper at dusk with the awning out, fairy lights on and a table and chairs set up"></div>
+    <div class="card"><img style="object-position:86% 50%" src="photos/mountains.webp" width="1600" height="1200" loading="lazy" alt="White electric van under trees with mountains behind"></div>
+  </div>
+</section>
+
+<div class="wrap"><section class="cta">
+  <h2>Start your electric campervan journey with ElekTrek today</h2>
+  <p>Contact ElekTrek today to come and view our electric campervans and begin your journey towards sustainable travel.</p>
+  <a class="pill cap" href="#contact">Contact us</a>
+  <div class="sunrise"></div>
+</section></div>
+
+<section class="wrap touch" id="contact">
+  <div>
+    <span class="cap sun">Contact</span>
+    <h2>Get in touch</h2>
+    <p>Contact our expert team to begin your electric campervan conversion journey.</p>
+    <p>Contact ElekTrek for consultations, bespoke conversion inquiries, workshop visits, or general questions. We're looking forward to hearing from you.</p>
+    <dl class="reach">
+      <div><dt class="cap">Telephone</dt><dd><a href="tel:+447790704704">07790 704 704</a></dd></div>
+      <div><dt class="cap">E-mail</dt><dd><a href="mailto:info@elektrek.co.uk">info@elektrek.co.uk</a></dd></div>
+    </dl>
+  </div>
+  <form id="form">
+    <div><label class="cap" for="name">Name *</label><input type="text" id="name" autocomplete="name" required></div>
+    <div><label class="cap" for="message">Message *</label><textarea id="message" required></textarea></div>
+    <label class="agree"><input type="checkbox" required><span>I hereby agree that this data will be stored and processed for the purpose of establishing contact. I am aware that I can revoke my consent at any time. *</span></label>
+    <small>* Please fill in all the required fields.</small>
+    <button class="pill cap" type="submit">Send</button>
+    <small id="note" role="status"></small>
+  </form>
+</section>
+</main>
+
+<footer class="wrap cap"><span>© Copyright. All rights reserved.</span><span><a href="https://www.elektrek.co.uk/legal-notice/">Legal notice</a> · <a href="https://www.elektrek.co.uk/privacy-policy/">Privacy policy</a></span></footer>
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('note').textContent='This is a design mockup, so nothing was sent.';
+});
+</script>
+</body>
+</html>
