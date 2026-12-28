@@ -1,8 +1,8 @@
 // Brings the Home app previews on home.html to life with the demo's made-up data: the heat
 // pump switches between the radiators and the tank, Control changes a setting now and then,
-// Reports counts up and flips between Month and Year, and the Teletext clock ticks. Each phone
-// only runs while it's on screen, and a button above each set pauses them all. With less motion
-// asked for, everything stays as first drawn.
+// and Reports counts up and flips between Month and Year. Each phone only runs while it's on
+// screen, and a button above each set pauses them all. With less motion asked for, everything
+// stays as first drawn.
 (function () {
   'use strict';
 
@@ -31,25 +31,29 @@
   document.querySelectorAll('[data-greeting]').forEach(function (el) {
     el.textContent = greeting;
   });
+  var today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+  document.querySelectorAll('[data-date]').forEach(function (el) {
+    el.textContent = today;
+  });
 
   // The heat pump: ten seconds on the radiators while the tank cools a little, then on the tank
   // until it's back to 50°.
   function heatPump(phone) {
-    var system = phone.querySelector('.hd-system');
-    if (!system) return;
-    var svg = system.querySelector('svg');
+    var screen = phone.querySelector('.hd-screen');
+    var svg = phone.querySelector('.hd-diagram');
     var s = { mode: 'radiators', t: 0, tank: 49, room: 20.5 };
     var MODES = {
-      radiators: { hz: 36, out: '38.5°', back: '33.5°' },
-      tank: { hz: 44, out: '52.0°', back: '47.5°' },
+      radiators: { status: 'Heating zone 1', hz: 36, out: '38.5°', back: '33.5°' },
+      tank: { status: 'Heating hot water', hz: 44, out: '52.0°', back: '47.5°' },
     };
 
     function draw() {
       var m = MODES[s.mode];
-      system.setAttribute('data-mode', s.mode);
-      system.style.setProperty('--fan', Math.min(4, 36 / m.hz).toFixed(2) + 's');
-      system.style.setProperty('--flow', Math.max(0.5, 1.6 - m.hz / 60).toFixed(2) + 's');
+      screen.setAttribute('data-mode', s.mode);
+      screen.style.setProperty('--fan', Math.min(4, 36 / m.hz).toFixed(2) + 's');
+      screen.style.setProperty('--flow', Math.max(0.5, 1.6 - m.hz / 60).toFixed(2) + 's');
       svg.style.setProperty('--level', Math.min(1, (s.tank - 20) / 40).toFixed(3));
+      set(phone, 'status', m.status);
       set(phone, 'hz', m.hz + ' Hz');
       set(phone, 'out', m.out);
       set(phone, 'back', m.back);
@@ -60,8 +64,6 @@
       set(phone, 'words', s.mode === 'radiators'
         ? 'The compressor is running at ' + m.hz + ' Hz and the pump is sending the water to the radiators. The radiators took 5.0° out of the water.'
         : 'The compressor is running at ' + m.hz + ' Hz and the pump is sending the water to the tank. The radiators wait while the tank heats.');
-      var note = field(phone, 'tanknote');
-      if (note) note.hidden = s.tank < 49;
     }
 
     every(phone, function () {
@@ -119,10 +121,12 @@
       month: {
         label: 'This month', span: '18 days so far', what: 'month',
         cop: 3.07, used: 217, heat: 668, cost: 47.84, water: 10,
+        usedHeating: 195, usedWater: 22, heatHeating: 606, heatWater: 62,
       },
       year: {
         label: 'This year', span: 'The year so far', what: 'year',
         cop: 3.32, used: 2140, heat: 7105, cost: 512.4, water: 18,
+        usedHeating: 1755, usedWater: 385, heatHeating: 6065, heatWater: 1040,
       },
     };
     var seg = phone.querySelector('.hd-seg');
@@ -131,15 +135,16 @@
     var started = false;
 
     function number(value, decimals) {
-      return value.toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      return value.toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false });
     }
 
     function show(p, fraction) {
       var f = fraction == null ? 1 : fraction;
       set(phone, 'cop', number(p.cop * f, 2));
       set(phone, 'cop2', number(p.cop, 2));
-      set(phone, 'used', number(Math.round(p.used * f), 0) + ' kWh');
-      set(phone, 'heat', number(Math.round(p.heat * f), 0) + ' kWh');
+      ['used', 'heat', 'usedHeating', 'usedWater', 'heatHeating', 'heatWater'].forEach(function (name) {
+        set(phone, name, number(Math.round(p[name] * f), 0) + ' kWh');
+      });
       set(phone, 'cost', '£' + number(p.cost * f, 2));
       set(phone, 'water', Math.round(p.water * f) + '%');
     }
@@ -176,25 +181,9 @@
     });
   }
 
-  // Teletext's clock: the day and time, without the date.
-  function clock(phone) {
-    var el = field(phone, 'clock');
-    if (!el) return;
-    function draw() {
-      var d = new Date();
-      var day = d.toLocaleDateString('en-GB', { weekday: 'short' });
-      var time = d.toLocaleTimeString('en-GB', { hour12: false });
-      el.textContent = day + ' ' + time;
-    }
-    draw();
-    every(phone, draw);
-  }
-
-  phones.forEach(function (phone) {
+  if (!reduced) phones.forEach(function (phone) {
     var kind = phone.getAttribute('data-demo');
-    if (kind === 'teletext') clock(phone);
-    if (reduced) return;
-    if (kind === 'now' || kind === 'teletext') heatPump(phone);
+    if (kind === 'now') heatPump(phone);
     if (kind === 'control') control(phone);
     if (kind === 'reports') reports(phone);
   });
