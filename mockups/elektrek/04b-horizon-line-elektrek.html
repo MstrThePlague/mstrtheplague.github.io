@@ -30,6 +30,7 @@ nav{display:flex;gap:32px;align-items:center}
 .hero p{max-width:31em;margin:0 auto 34px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .line{display:block;width:100%;height:auto;margin-top:28px}
+.line.compact{display:none}
 section.wrap{padding-top:100px;padding-bottom:100px}
 h2{font-size:clamp(30px,3.8vw,46px);line-height:1.2;margin:14px 0 22px}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
@@ -86,7 +87,6 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
   nav a:not(.pill){display:none}
   .word{font-size:26px}
   .hero{padding-top:36px}
-  .line{width:190%;margin-left:-22%}
   .wrap{padding-left:24px;padding-right:24px}
   section.wrap{padding-top:72px;padding-bottom:72px}
   .wrap.vans{padding-top:0}
@@ -105,6 +105,7 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
   .cta{padding:64px 24px 0}
   form{padding:32px 24px;border-radius:28px}
 }
+@media(max-width:620px){.line{display:none}.line.compact{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
 </style>
 </head>
@@ -135,6 +136,18 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
       <path d="M1090,206 q14,-12 28,0 M1130,196 q14,-12 28,0" stroke-width="3"/>
     </g>
     <rect x="138" y="208" width="24" height="24" rx="5" fill="#1E4A4F"/>
+  </svg>
+  <svg class="line compact" viewBox="396 40 700 216" aria-hidden="true">
+    <path d="M904,220 A36,36 0 0 1 976,220 Z" fill="#D08A3C"/>
+    <g fill="none" stroke="#1E4A4F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M450,220 L550,220 L550,128 Q550,105 573,105 L590,105 L590,60 L768,103 L778,105 Q803,105 817,128 L845,172 Q862,180 862,200 L862,220 L1500,220"/>
+      <line x1="590" y1="105" x2="768" y2="105"/><line x1="634" y1="220" x2="778" y2="220"/>
+      <path d="M740,128 L803,128 L828,166 L740,166 Z"/>
+      <circle cx="610" cy="220" r="22" fill="#EDE6D6"/><circle cx="802" cy="220" r="22" fill="#EDE6D6"/>
+      <line x1="428" y1="214" x2="416" y2="214"/><line x1="428" y1="226" x2="416" y2="226"/>
+      <path d="M1010,206 q14,-12 28,0 M1050,196 q14,-12 28,0" stroke-width="3"/>
+    </g>
+    <rect x="428" y="208" width="24" height="24" rx="5" fill="#1E4A4F"/>
   </svg>
 </div>
 
