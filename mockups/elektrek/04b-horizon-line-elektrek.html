@@ -65,17 +65,20 @@ dialog img{object-fit:contain;padding:24px 24px 0;min-height:0}
 .cta h2{max-width:20ch;margin:0 auto 22px}
 .cta p{max-width:31em;margin:0 auto 30px}
 .cta .pill{background:var(--sun);border-color:var(--sun);color:#1b2b2d;font-weight:700}
+.cta .pill.ghost{background:none;border-color:var(--sand);color:var(--sand);font-weight:500}
 .sunrise{width:220px;height:110px;border-radius:220px 220px 0 0;background:var(--sun);margin:56px auto 0}
 .touch{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
 .touch p+p{margin-top:1em}
 .reach{margin-top:32px;border-top:2.5px dashed rgba(30,74,79,.45);padding-top:26px;display:grid;gap:18px}
 .reach dt{margin-bottom:2px}
 .reach dd{font-family:'Libre Baskerville',serif;font-size:22px;overflow-wrap:anywhere}
-.reach a:hover{color:var(--rust)}
+.reach dd .pill{font-family:Karla,'Gill Sans',sans-serif;margin-top:8px}
+.reach a:not(.pill):hover{color:var(--rust)}
 form{background:var(--sand2);border-radius:36px;padding:44px 40px;display:grid;gap:22px}
 form .cap{display:block;margin-bottom:8px}
 input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--sand);border:1.5px solid rgba(30,74,79,.55);border-radius:16px;padding:12px 16px}
 textarea{min-height:140px;resize:vertical;display:block}
+.blank{position:absolute;left:-9999px}
 .agree{display:grid;grid-template-columns:22px 1fr;gap:14px;font-size:16px;line-height:1.5}
 .agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal)}
 form small{font-size:15px}
@@ -204,7 +207,7 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
 <div class="wrap"><section class="cta">
   <h2>Start your electric campervan journey with ElekTrek today</h2>
   <p>Contact ElekTrek today to come and view our electric campervans and begin your journey towards sustainable travel.</p>
-  <a class="pill cap" href="#contact">Contact us</a>
+  <div class="btns"><a class="pill cap" href="#contact">Contact us</a><a class="pill ghost cap" href="https://wa.me/447790704704?text=Hi%20ElekTrek%2C%20I%27d%20like%20to%20ask%20about%20your%20electric%20campervans." target="_blank" rel="noopener">WhatsApp us</a></div>
   <div class="sunrise"></div>
 </section></div>
 
@@ -217,12 +220,15 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
     <dl class="reach">
       <div><dt class="cap">Telephone</dt><dd><a href="tel:+447790704704">07790 704 704</a></dd></div>
       <div><dt class="cap">E-mail</dt><dd><a href="mailto:info@elektrek.co.uk">info@elektrek.co.uk</a></dd></div>
+      <div><dt class="cap">WhatsApp</dt><dd><a class="pill cap" href="https://wa.me/447790704704?text=Hi%20ElekTrek%2C%20I%27d%20like%20to%20ask%20about%20your%20electric%20campervans." target="_blank" rel="noopener">Message on WhatsApp</a></dd></div>
     </dl>
   </div>
-  <form id="form">
-    <div><label class="cap" for="name">Name *</label><input type="text" id="name" autocomplete="name" required></div>
-    <div><label class="cap" for="message">Message *</label><textarea id="message" required></textarea></div>
-    <label class="agree"><input type="checkbox" required><span>I hereby agree that this data will be stored and processed for the purpose of establishing contact. I am aware that I can revoke my consent at any time. *</span></label>
+  <form id="form" action="contact.php" method="post">
+    <div><label class="cap" for="name">Name *</label><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required></div>
+    <div><label class="cap" for="contact-details">Email or phone *</label><input type="text" id="contact-details" name="contact" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="150" required></div>
+    <div><label class="cap" for="message">Message *</label><textarea id="message" name="message" maxlength="5000" required></textarea></div>
+    <div class="blank" aria-hidden="true"><label>Leave this blank <input type="text" name="leave_blank" tabindex="-1" autocomplete="off"></label></div>
+    <label class="agree"><input type="checkbox" name="consent" value="yes" required><span>I hereby agree that this data will be stored and processed for the purpose of establishing contact. I am aware that I can revoke my consent at any time. *</span></label>
     <small>* Please fill in all the required fields. Our <a href="04b-privacy-notice.html" style="text-decoration:underline">privacy notice</a> explains how we use your details.</small>
     <button class="pill cap" type="submit">Send</button>
     <small id="note" role="status"></small>
@@ -255,10 +261,38 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
   });
   viewer.addEventListener('close',function(){shots[at].focus();});
 })();
-document.getElementById('form').addEventListener('submit',function(e){
-  e.preventDefault();
-  document.getElementById('note').textContent='This is a design mockup, so nothing was sent.';
-});
+// contact.php emails the message. Where that can't run, such as on the mockup
+// site, the visitor's own email app opens with the message filled in.
+(function(){
+  var form=document.getElementById('form'),note=document.getElementById('note'),busy=false;
+  function openEmail(data){
+    var body='Name: '+data.get('name')+'\r\nEmail or phone: '+data.get('contact')+'\r\n\r\n'+data.get('message');
+    var link=document.createElement('a');
+    link.href='mailto:info@elektrek.co.uk?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'));
+    link.textContent='open the email yourself';
+    link.style.textDecoration='underline';
+    note.textContent='Nearly there. Your email app should open with your message ready to send. If it doesn\u2019t, ';
+    note.append(link,' or write to info@elektrek.co.uk.');
+    location.href=link.href;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy)return;
+    busy=true;
+    note.textContent='Sending\u2026';
+    var data=new FormData(form);
+    fetch(form.getAttribute('action'),{method:'POST',body:data,headers:{Accept:'application/json'}})
+      .then(function(r){
+        return r.json().then(function(reply){
+          if(r.ok&&reply.ok){note.textContent=reply.message;form.reset();}
+          else if(r.status===422)note.textContent=reply.message;
+          else openEmail(data);
+        });
+      })
+      .catch(function(){openEmail(data);})
+      .then(function(){busy=false;});
+  });
+})();
 </script>
 </body>
 </html>
