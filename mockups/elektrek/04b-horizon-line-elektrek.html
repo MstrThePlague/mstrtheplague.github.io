@@ -36,6 +36,27 @@ h2{font-size:clamp(30px,3.8vw,46px);line-height:1.2;margin:14px 0 22px}
 .arch{aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden}
 .arch img{object-position:94% 50%}
 .intro .pill{margin-top:28px}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--sand2);cursor:zoom-in;overflow:hidden}
+.shot img{transition:transform .6s ease}
+.shot:hover img{transform:scale(1.03)}
+.flip .arch img{object-position:50% 50%}
+.wrap.gallery{padding-top:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid .shot{border-radius:14px;aspect-ratio:3/4}
+.grid .wide{grid-column:span 2;aspect-ratio:auto}
+.grid .wide img{position:absolute;inset:0}
+.grid .wide{position:relative}
+.navy{background:var(--sand2);border-radius:36px;padding:56px;margin-bottom:100px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px;align-items:center}
+.navy h2{font-size:clamp(28px,3vw,36px)}
+.navy .shot{aspect-ratio:3/4.4;border-radius:999px 999px 14px 14px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14312f;color:var(--sand)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{object-fit:contain;padding:24px 24px 0;min-height:0}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:18px 24px 24px}
+.bar p{text-align:center;font-size:16px;line-height:1.4}
+.bar div{display:flex;gap:10px}
+.bar button{font:inherit;font-size:16px;color:inherit;background:none;border:1.5px solid rgba(237,230,214,.6);border-radius:999px;min-width:48px;height:48px;padding:0 18px;cursor:pointer}
+.bar button:hover{background:rgba(237,230,214,.14)}
 .wrap.vans{padding-top:0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .card{aspect-ratio:1/1.25;border-radius:999px 999px 14px 14px;overflow:hidden}
@@ -72,17 +93,26 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
   .intro,.touch{grid-template-columns:1fr;gap:44px}
   .cards{grid-template-columns:1fr 1fr;gap:16px}
   .card:nth-child(2){grid-column:1/-1;grid-row:1;aspect-ratio:1/1.1}
+  .wrap.gallery{padding-top:0}
+  .flip .arch{order:-1}
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .grid .shot:first-child,.grid .wide{grid-column:1/-1}
+  .grid .wide{aspect-ratio:4/3}
+  .navy{grid-template-columns:1fr 1fr;gap:16px;padding:44px 24px 28px;margin-bottom:72px;border-radius:28px}
+  .navy div{grid-column:1/-1;margin-bottom:12px}
+  .bar{grid-template-columns:1fr auto;gap:14px}
+  .bar p{grid-column:1/-1;grid-row:1}
   .cta{padding:64px 24px 0}
   form{padding:32px 24px;border-radius:28px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <a class="word" href="#">ElekTrek</a>
-  <nav class="cap"><a href="#">Home</a><a href="#campers">Campers</a><a class="pill" href="#contact">Contact</a></nav>
+  <nav class="cap"><a href="#">Home</a><a href="#campers">Campers</a><a href="#gallery">Gallery</a><a class="pill" href="#contact">Contact</a></nav>
 </header>
 </div>
 
@@ -109,22 +139,54 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
 </div>
 
 <section class="wrap intro" id="campers">
-  <div class="arch"><img src="photos/sunset.webp" width="1600" height="1200" alt="White ElekTrek campervan with its roof raised, parked on grass above a river at sunset"></div>
+  <button type="button" class="shot arch"><img src="photos/sunset.webp" width="1600" height="1200" alt="White ElekTrek campervan with its roof raised, parked on grass above a river at sunset"></button>
   <div>
     <span class="cap sun">Electric campervans</span>
     <h2>Expertly handbuilt electric campers</h2>
     <p>At ElekTrek, every conversion is a one-of-a-kind, fully electric campervan, skillfully handcrafted to combine green technology with an eye on sustainability.</p>
-    <a class="pill cap" href="#contact">Learn more</a>
+    <a class="pill cap" href="#gallery">Learn more</a>
   </div>
 </section>
 
 <section class="wrap vans">
   <div class="cards">
-    <div class="card"><img style="object-position:88% 50%" src="photos/valley.webp" width="1600" height="1200" loading="lazy" alt="White electric van parked in a mountain valley in autumn colour"></div>
-    <div class="card"><img style="object-position:32% 50%" src="photos/awning.webp" width="1600" height="1200" loading="lazy" alt="ElekTrek camper at dusk with the awning out, fairy lights on and a table and chairs set up"></div>
-    <div class="card"><img style="object-position:86% 50%" src="photos/mountains.webp" width="1600" height="1200" loading="lazy" alt="White electric van under trees with mountains behind"></div>
+    <button type="button" class="shot card"><img style="object-position:88% 50%" src="photos/valley.webp" width="1600" height="1200" loading="lazy" alt="White electric van parked in a mountain valley in autumn colour"></button>
+    <button type="button" class="shot card"><img style="object-position:32% 50%" src="photos/awning.webp" width="1600" height="1200" loading="lazy" alt="ElekTrek camper at dusk with the awning out, fairy lights on and a table and chairs set up"></button>
+    <button type="button" class="shot card"><img style="object-position:86% 50%" src="photos/mountains.webp" width="1600" height="1200" loading="lazy" alt="White electric van under trees with mountains behind"></button>
   </div>
 </section>
+
+<section class="wrap intro flip" id="gallery">
+  <div>
+    <span class="cap sun">Gallery</span>
+    <h2>Take a look inside</h2>
+    <p>Sofa, kitchen, washroom and a full-width bed, with room underneath for the bikes.</p>
+  </div>
+  <button type="button" class="shot arch"><img src="photos/inside-kitchen-beach.webp" width="863" height="1152" loading="lazy" alt="Camper kitchen with the side door open on a sandy beach at sunset"></button>
+</section>
+
+<section class="wrap gallery">
+  <div class="grid">
+    <button type="button" class="shot"><img src="photos/inside-aisle.webp" width="960" height="1280" loading="lazy" alt="View through the camper to the bed, with louvred pine cupboards and a red worktop"></button>
+    <button type="button" class="shot"><img src="photos/inside-worktop.webp" width="960" height="1280" loading="lazy" alt="Worktop with sink and induction hob, white tiles and a pine wall cupboard"></button>
+    <button type="button" class="shot"><img src="photos/inside-sofa.webp" width="960" height="1280" loading="lazy" alt="Red bench seat with green cushions and patterned floor tiles"></button>
+    <button type="button" class="shot wide"><img src="photos/coast-awning.webp" width="1280" height="960" loading="lazy" alt="The van in a field by the sea with the awning out over a table, chairs and striped rug"></button>
+    <button type="button" class="shot"><img src="photos/inside-rear-bed.webp" width="862" height="1152" loading="lazy" alt="Rear doors open on a full-width bed with two folding bikes stored underneath"></button>
+    <button type="button" class="shot"><img src="photos/inside-cab-sofa.webp" width="960" height="1280" loading="lazy" alt="Bench seat and fold-up table behind the front seats"></button>
+    <button type="button" class="shot"><img src="photos/inside-washroom.webp" width="960" height="1280" loading="lazy" alt="Tiled washroom with toilet, fold-down basin and roof vent"></button>
+    <button type="button" class="shot"><img src="photos/inside-cab-beach.webp" width="863" height="1152" loading="lazy" alt="Looking forward to the cab, with the side door open on a beach at sunset"></button>
+  </div>
+</section>
+
+<div class="wrap"><section class="navy">
+  <div>
+    <span class="cap sun">Another finish</span>
+    <h2>Or in navy and green</h2>
+    <p>The same layout with a different set of colours, tiles and flooring.</p>
+  </div>
+  <button type="button" class="shot"><img src="photos/navy-aisle.webp" width="863" height="1152" loading="lazy" alt="Navy and green version of the interior, looking through to the bed"></button>
+  <button type="button" class="shot"><img src="photos/navy-doorway.webp" width="863" height="1152" loading="lazy" alt="Navy and green version seen through the side door, with a beach at sunset behind"></button>
+</section></div>
 
 <div class="wrap"><section class="cta">
   <h2>Start your electric campervan journey with ElekTrek today</h2>
@@ -156,7 +218,30 @@ footer.wrap{padding-top:40px;padding-bottom:48px}
 </main>
 
 <footer class="wrap cap"><span>© Copyright. All rights reserved.</span><span><a href="https://www.elektrek.co.uk/legal-notice/">Legal notice</a> · <a href="https://www.elektrek.co.uk/privacy-policy/">Privacy policy</a></span></footer>
+<dialog id="viewer" aria-label="Photo viewer">
+  <img alt="">
+  <div class="bar"><div><button type="button" data-go="-1" aria-label="Previous photo">←</button><button type="button" data-go="1" aria-label="Next photo">→</button></div><p aria-live="polite"></p><button type="button" data-close>Close</button></div>
+</dialog>
 <script>
+(function(){
+  var viewer=document.getElementById('viewer'),big=viewer.querySelector('img'),text=viewer.querySelector('p');
+  var shots=[].slice.call(document.querySelectorAll('.shot')),at=0;
+  function show(i){
+    at=(i+shots.length)%shots.length;
+    var img=shots[at].querySelector('img');
+    big.src=img.src;big.alt=img.alt;text.textContent=img.alt;
+  }
+  shots.forEach(function(b,i){b.addEventListener('click',function(){show(i);viewer.showModal();});});
+  viewer.addEventListener('click',function(e){
+    if(e.target.dataset.go)show(at+Number(e.target.dataset.go));
+    else if('close' in e.target.dataset)viewer.close();
+  });
+  viewer.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')show(at+1);
+    if(e.key==='ArrowLeft')show(at-1);
+  });
+  viewer.addEventListener('close',function(){shots[at].focus();});
+})();
 document.getElementById('form').addEventListener('submit',function(e){
   e.preventDefault();
   document.getElementById('note').textContent='This is a design mockup, so nothing was sent.';
